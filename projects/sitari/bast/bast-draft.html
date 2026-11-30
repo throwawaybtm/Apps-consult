@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAFT BAST: Serah Terima Aplikasi SI-TARI DISKUM</title>
+<style>
+  /* A4 print layout. Fonts: Liberation Serif (TrueType, metric-compatible with Times New Roman), embedded by Chromium. */
+  @page {
+    size: A4;
+    margin: 22mm 20mm 24mm 22mm;
+    @bottom-center { content: "Halaman " counter(page) " dari " counter(pages); font: 9pt "Liberation Serif", "Times New Roman", serif; color: #555; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; color: #111;
+    font: 11.5pt/1.45 "Liberation Serif", "Times New Roman", Times, serif;
+    text-align: justify;
+  }
+  /* DRAFT watermark, repeated on every printed page */
+  body::before {
+    content: "DRAFT"; position: fixed; left: 0; right: 0; top: 40%;
+    text-align: center; font-size: 140pt; font-weight: 700; letter-spacing: .12em;
+    color: rgba(0, 0, 0, .05); transform: rotate(-28deg); z-index: -1;
+  }
+  mark.ph { background: #fff2a6; color: inherit; padding: 0 .5mm; border-radius: .6mm; }
+
+  header.title { text-align: center; margin: 0 0 8mm; }
+  header.title h1 { margin: 0; font-size: 16pt; letter-spacing: .04em; text-decoration: underline; text-underline-offset: 1.2mm; }
+  header.title p { margin: 1.5mm 0 0; }
+
+  h2 { font-size: 12pt; margin: 7mm 0 2.5mm; break-after: avoid; text-align: left; }
+  p { margin: 0 0 2.6mm; }
+  ol, ul { margin: 0 0 3mm; padding-left: 7mm; }
+  li { margin: 0 0 1.6mm; padding-left: 1mm; }
+  b, strong { font-weight: 700; }
+  p.lead-in { margin-bottom: 1.5mm; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; font-size: 10pt; text-align: left; line-height: 1.35; }
+  th, td { border: .3mm solid #222; padding: 1.6mm 2.2mm; vertical-align: top; }
+  th { background: #e9e9e9; font-weight: 700; }
+  tr { break-inside: avoid; }
+  table.deliver td:first-child { width: 9mm; text-align: center; }
+  table.deliver th:nth-child(2), table.deliver td:nth-child(2) { width: 31%; }
+  table.deliver th:nth-child(4), table.deliver td:nth-child(4) { width: 24%; }
+
+  .keep { break-inside: avoid; }
+  table.sign { margin-top: 3mm; }
+  table.sign th { text-align: center; }
+  table.sign td { height: 9mm; }
+  table.sign tr.space td { height: 28mm; }
+  table.sign td.cap { text-align: center; font-size: 9.5pt; color: #444; height: auto; }
+  table.sign td.who { text-align: center; }
+
+  section.lampiran { break-before: page; }
+  ul.check { list-style: none; padding-left: 0; }
+  ul.check li { padding-left: 0; display: flex; gap: 3.2mm; align-items: flex-start; }
+  ul.check li::before { content: ""; flex: none; width: 3.6mm; height: 3.6mm; margin-top: 1.3mm; border: .4mm solid #111; }
+</style>
+</head>
+<body>
+
+<header class="title">
+  <h1>BERITA ACARA SERAH TERIMA</h1>
+  <p>Aplikasi SI-TARI DISKUM (Sistem Informasi Tamu dan Rapat Internal)</p>
+  <p><b>Nomor:</b> [diisi]</p>
+</header>
+
+<section>
+  <h2>Nomor dan para pihak</h2>
+  <p>Pada hari ini [hari], tanggal [tanggal] [bulan] [tahun], bertempat di [tempat], kami yang bertanda tangan di bawah ini:</p>
+  <ol>
+    <li><b>[Nama]</b>, jabatan [jabatan], bertindak untuk dan atas nama [nama penyedia], beralamat di [alamat]. Selanjutnya disebut <b>PIHAK PERTAMA</b> (yang menyerahkan).</li>
+    <li><b>[Nama pejabat]</b>, NIP [diisi], jabatan [jabatan], bertindak untuk dan atas nama <b>Dinas Koperasi dan Usaha Mikro Kota Batam</b>, beralamat di [alamat Dinas]. Selanjutnya disebut <b>PIHAK KEDUA</b> (yang menerima).</li>
+  </ol>
+  <p>PIHAK PERTAMA menyerahkan dan PIHAK KEDUA menerima hasil pekerjaan yang diuraikan dalam berita acara ini.</p>
+</section>
+
+<section>
+  <h2>Dasar serah terima</h2>
+  <p class="lead-in">Serah terima ini dilakukan berdasarkan:</p>
+  <ol>
+    <li>[Perjanjian kerja / Surat Perintah Kerja / Surat Pesanan] Nomor [diisi], tanggal [diisi].</li>
+    <li>Dokumen kebutuhan produk (PRD) SI-TARI DISKUM sebagai acuan lingkup pekerjaan.</li>
+    <li>Hasil pengujian dan pemeriksaan bersama yang dicatat pada Lampiran.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Pekerjaan yang diserahkan</h2>
+  <p>SI-TARI DISKUM (Sistem Informasi Tamu dan Rapat Internal) adalah aplikasi web untuk mencatat tamu dan mengelola rapat internal Dinas. Aplikasi berjalan di Google Apps Script, dengan Google Sheets sebagai basis data dan Google Drive untuk dokumen.</p>
+  <p class="lead-in">Fungsi yang diserahkan (nomor F mengacu pada PRD):</p>
+  <ul>
+    <li><b>Buku Tamu dan dashboard</b> (F1, F2): ringkasan hari ini, pencarian, filter tanggal.</li>
+    <li><b>Formulir publik</b> (F3, F4): Tamu Luar Daerah (TLD) dengan unggah surat, Tamu Dalam Daerah (TDD) dengan foto kunjungan, dan QR formulir.</li>
+    <li><b>Alur kunjungan</b> (F5, F6, F8, F9): konfirmasi, penugasan PIC, disposisi, validasi presensi, SPPD, penyelesaian, dan arsip PDF.</li>
+    <li><b>Notifikasi WhatsApp</b> (F7): tersedia lewat Fonnte, dinonaktifkan saat serah terima (lihat Catatan dan batasan).</li>
+    <li><b>Rapat</b> (F10 sampai F13): jadwal dan kalender, tunda, jadwalkan ulang, kunci, batalkan, presensi QR, foto rapat, dan E-Notula PDF A4.</li>
+    <li><b>Laporan dan tampilan</b> (F14, F15): Laporan Tamu Bulanan (PDF dan PNG), tampilan ponsel dan tablet.</li>
+    <li><b>Tambahan setelah PRD:</b> daftar PIC dikelola pada lembar Master_PIC.</li>
+  </ul>
+  <p>Pengamanan data dan akses (F16) dijelaskan pada Catatan dan batasan.</p>
+</section>
+
+<section>
+  <h2>Daftar hasil pekerjaan yang diserahkan</h2>
+  <table class="deliver">
+    <thead><tr><th>No.</th><th>Hasil pekerjaan</th><th>Keterangan</th><th>Cara penyerahan</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Proyek Apps Script Admin (dashboard, backend, pustaka SiTariCore)</td><td>Versi terpasang: [diisi]</td><td>Kepemilikan dialihkan ke [akun penerima]</td></tr>
+      <tr><td>2</td><td>Proyek Apps Script Public (formulir TLD, TDD, Presensi)</td><td>Versi terpasang: [diisi], memakai SiTariCore versi [diisi]</td><td>Sama dengan No. 1</td></tr>
+      <tr><td>3</td><td>Basis data (Google Sheets)</td><td>Salinan per [tanggal salinan]. Lembar: Master_Pegawai, Master_PIC, Master_OPD, Master_Ruangan, Data_Tamu, Data_Rapat, Data_Presensi, Kendali_SPPD</td><td>Kepemilikan dialihkan</td></tr>
+      <tr><td>4</td><td>Folder dan berkas Google Drive (surat tamu, bukti, arsip)</td><td>Kepemilikan berkas sudah dipindahkan ke akun yang sama, sehingga tautan tersimpan tetap berfungsi</td><td>Kepemilikan dialihkan</td></tr>
+      <tr><td>5</td><td>Tautan Admin, formulir TLD, TDD, Presensi, dan QR cetak</td><td>Dibuat dari aplikasi Admin yang baru</td><td>Daftar tertulis dan berkas cetak</td></tr>
+      <tr><td>6</td><td>Kode sumber</td><td>Repositori GitHub privat</td><td>Akses diberikan ke [akun GitHub penerima]</td></tr>
+      <tr><td>7</td><td>Dokumentasi</td><td>Panduan penyiapan dan daftar batasan, panduan pengujian, dan dokumen kebutuhan produk (PRD)</td><td>Berkas dalam repositori dan salinan PDF</td></tr>
+      <tr><td>8</td><td>Presentasi dan video demo</td><td>25 slide dan video 87,5 detik</td><td>Berkas digital</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Kondisi dan hasil pengujian</h2>
+  <p>Aplikasi diserahkan dalam kondisi berfungsi pada pengujian di bawah. Hal yang belum diuji ditulis terpisah.</p>
+  <p class="lead-in"><b>Sudah diuji</b></p>
+  <ul>
+    <li>Pengujian otomatis: 598 dari 598 pengujian lulus pada kode terakhir (30 November 2026), memakai data rekaan.</li>
+    <li>Uji coba terpadu pada aplikasi di akun penerima, 27 November 2026 (versi 1): formulir TLD dengan dua surat, formulir TDD, surat tersimpan di folder baru, rapat dan presensi QR, E-Notula PDF, alur kunjungan TLD dari konfirmasi sampai selesai, arsip dan PDF daftar hadir. Semuanya lulus.</li>
+    <li>Pada uji tersebut, teks berawalan rumus (misalnya =1+1) tersimpan sebagai teks biasa, dan WhatsApp tidak mengirim pesan, sesuai rencana.</li>
+    <li>Perbaikan dari putaran uji kualitas tanggal 27 sampai 29 November 2026 sudah digabung ke kode, termasuk kecepatan Admin, pesan di halaman pengganti pop-up, dan tampilan tablet.</li>
+  </ul>
+  <p class="lead-in"><b>Belum diuji atau belum dilakukan</b></p>
+  <ul>
+    <li>WhatsApp dengan nomor sebenarnya (nonaktif sampai PIHAK KEDUA memutuskan).</li>
+    <li>Uji penerimaan bersama oleh PIHAK KEDUA: [tanggal].</li>
+    <li>Pemeriksaan keamanan dan aksesibilitas akhir sebelum dipakai staf: [diisi].</li>
+  </ul>
+  <p>Nomor versi yang terpasang dicatat pada tabel hasil pekerjaan dan dicocokkan dengan kode yang diuji.</p>
+</section>
+
+<section>
+  <h2>Akun, akses, dan kerahasiaan</h2>
+  <p>Seluruh proyek, spreadsheet, folder, dan berkas berada di satu akun Google. Penyerahannya dilakukan dengan cara: [pilih satu: (a) kepemilikan dialihkan ke akun milik PIHAK KEDUA; (b) akun diserahkan beserta data pemulihannya].</p>
+  <ul>
+    <li>Kata sandi, kode pemulihan, dan token layanan pihak ketiga (Fonnte) diserahkan terpisah dan langsung. Semuanya tidak dicatat di berita acara ini maupun di repositori kode.</li>
+    <li>Akses PIHAK PERTAMA dicabut pada [tanggal], kecuali PIHAK KEDUA meminta lain secara tertulis.</li>
+    <li>Dashboard Admin dibuka tanpa login atas pilihan PIHAK KEDUA (lihat Catatan dan batasan). Bila tautan Admin bocor, buat deployment baru, bagikan tautan baru, lalu arsipkan yang lama. Prosesnya sekitar dua menit.</li>
+    <li>Kedua pihak menjaga kerahasiaan data, tautan, dan akses yang diketahui selama serah terima.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Catatan dan batasan yang diketahui</h2>
+  <p>PIHAK KEDUA telah diberi tahu mengenai butir berikut dan menerimanya. Butir 1 sampai 4 berbeda dari PRD bagian 7 dan 8, yang menyebut akses Admin akan dibatasi dan dokumen tidak dibagikan sebagai tautan publik. Keputusan atas butir tersebut dicatat di sini.</p>
+  <p class="lead-in"><b>Akses dan keamanan</b></p>
+  <ol>
+    <li><b>Admin terbuka bagi pemegang tautan.</b> Atas pilihan PIHAK KEDUA (banyak staf tidak akan mengelola login Google), dashboard Admin tidak memakai login. Siapa pun yang memegang tautan dapat membaca dan mengubah data tamu, NIP, nomor telepon, surat, dan data SPPD. Perlakukan tautan seperti kunci.</li>
+    <li><b>Surat TLD dan berkas bukti dapat dibuka pemegang tautan.</b> Surat TLD disimpan dengan akses "siapa saja yang memiliki tautan dapat melihat". Berkas bukti baru (disposisi, foto SPPD, PDF daftar hadir) mengikuti sakelar EVIDENCE_PUBLIC_LINKS, yang pada tanggal serah terima berstatus [aktif / nonaktif]. Berkas yang sudah dibagikan tetap terbagi bila sakelar dimatikan.</li>
+    <li><b>Tidak ada catatan siapa melakukan apa</b>, karena semua staf memakai tautan yang sama.</li>
+    <li><b>Halaman presensi publik menampilkan nama, NIP, dan jabatan pegawai</b> kepada siapa pun yang membuka tautan QR. PIHAK KEDUA dapat meminta agar NIP disembunyikan.</li>
+  </ol>
+  <p class="lead-in"><b>Data dan operasional</b></p>
+  <ol start="5">
+    <li><b>Basis data adalah salinan</b> dari sistem lama per [tanggal salinan]. Perubahan sesudahnya di sistem lama tidak ikut.</li>
+    <li><b>WhatsApp nonaktif</b> sampai PIHAK KEDUA memutuskan memakai nomor sebenarnya. Basis data berisi nomor telepon tamu yang sebenarnya.</li>
+    <li><b>Cadangan dibuat manual</b> (File, Download, .xlsx). Tidak ada cadangan otomatis, dan Google hanya menyimpan riwayat berkas.</li>
+    <li><b>Satu akun memegang semuanya.</b> Kehilangan akses ke akun itu berarti kehilangan akses admin. Data pemulihan akun harus selalu mutakhir.</li>
+    <li><b>Batas akun Google pribadi.</b> Kuota Apps Script lebih rendah dan aplikasi bisa lebih lambat saat dipakai ramai dibanding akun Workspace.</li>
+  </ol>
+  <p class="lead-in"><b>Penggunaan</b></p>
+  <ol start="10">
+    <li><b>Beberapa akun Google dalam satu peramban dapat merusak tautan.</b> Google menambahkan nomor akun pada alamat dan bisa menampilkan pesan gagal membuka berkas. Buka tautan di jendela privat atau dengan satu akun saja.</li>
+    <li><b>Pratinjau foto dan berkas dari Drive butuh cookie pihak ketiga.</b> Tanpa itu, kotak pratinjau bisa kosong. Tombol Lihat dan Unduh tetap berfungsi.</li>
+    <li><b>Satu surat pernah tersimpan 0 byte</b> pada uji pertama dan tidak terulang pada empat unggahan berikutnya. Bila sebuah surat tidak terbuka, periksa ukuran berkasnya.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Garansi, dukungan, dan pemeliharaan</h2>
+  <p>PIHAK PERTAMA memperbaiki kesalahan pada fungsi yang diserahkan selama [jumlah] hari kalender sejak tanggal berita acara ini. Isi bagian ini disesuaikan dengan perjanjian.</p>
+  <ul>
+    <li><b>Termasuk:</b> perbaikan kesalahan pada fungsi yang tercantum di bagian Pekerjaan yang diserahkan.</li>
+    <li><b>Tidak termasuk:</b> fitur baru, perubahan tampilan, gangguan layanan pihak ketiga (Google, Fonnte), kehilangan akses akun, dan perubahan yang dilakukan pihak lain.</li>
+    <li><b>Saluran dukungan:</b> [kontak]. <b>Waktu tanggapan:</b> [diisi].</li>
+    <li><b>Pelatihan pengguna:</b> [jumlah sesi dan tanggal, atau tidak ada].</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Pelindungan data pribadi</h2>
+  <p>Aplikasi dan basis data yang diserahkan memuat data pribadi: nama dan nomor telepon tamu, dokumen kunjungan, serta NIP dan jabatan pegawai. Sejak berita acara ini ditandatangani, PIHAK KEDUA bertanggung jawab atas data tersebut sesuai peraturan perundang-undangan yang berlaku, termasuk UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p>
+  <ul>
+    <li>PIHAK KEDUA menentukan kebijakan retensi data tamu dan dokumen. Kebijakan itu belum ada pada saat serah terima.</li>
+    <li>Data uji coba (baris dan berkas bertanda TEST) dibersihkan sebelum aplikasi dipakai staf.</li>
+    <li>PIHAK PERTAMA tidak mengakses data setelah serah terima, kecuali atas permintaan tertulis PIHAK KEDUA.</li>
+    <li>Salinan data di sistem lama milik PIHAK PERTAMA: [dihapus / diserahkan] paling lambat [tanggal].</li>
+  </ul>
+</section>
+
+<section class="keep">
+  <h2>Penutup dan tanda tangan</h2>
+  <p>Demikian berita acara serah terima ini dibuat dalam rangkap 2 (dua) bermeterai cukup, masing-masing mempunyai kekuatan hukum yang sama.</p>
+  <table class="sign">
+    <thead><tr><th>PIHAK PERTAMA<br>(yang menyerahkan)</th><th>PIHAK KEDUA<br>(yang menerima)</th></tr></thead>
+    <tbody>
+      <tr class="space"><td></td><td></td></tr>
+      <tr><td class="who"><b>[Nama]</b><br>[Jabatan]</td><td class="who"><b>[Nama pejabat]</b><br>[Jabatan]<br>NIP [diisi]</td></tr>
+      <tr><td class="cap">(tanda tangan dan meterai)</td><td class="cap">(tanda tangan dan cap)</td></tr>
+    </tbody>
+  </table>
+  <p>Saksi (jika diperlukan): [nama, jabatan, tanda tangan]</p>
+</section>
+
+<section class="lampiran">
+  <h2>Lampiran: checklist serah terima</h2>
+  <p>Kedua pihak memeriksa bersama dan mencentang saat selesai.</p>
+  <ul class="check">
+    <li>Tautan Admin, formulir TLD, TDD, dan Presensi terbuka dan berfungsi (uji bersama)</li>
+    <li>QR cetak memakai tautan dari aplikasi yang baru</li>
+    <li>Nomor versi Admin dan Public yang terpasang tercatat pada daftar hasil pekerjaan</li>
+    <li>Kepemilikan proyek, spreadsheet, folder, dan berkas dialihkan atau akun diserahkan</li>
+    <li>Akses repositori kode sumber diberikan ke PIHAK KEDUA</li>
+    <li>Dokumentasi, presentasi, dan video demo diserahkan</li>
+    <li>Kata sandi, kode pemulihan, dan token diserahkan terpisah</li>
+    <li>Keputusan WhatsApp (aktif atau nonaktif) tercatat</li>
+    <li>Status sakelar EVIDENCE_PUBLIC_LINKS tercatat</li>
+    <li>PIHAK KEDUA menerima Catatan dan batasan butir 1 sampai 12</li>
+    <li>Data uji coba (TEST) dibersihkan</li>
+    <li>Cadangan pertama basis data (.xlsx) dibuat</li>
+    <li>Pelatihan pengguna dilaksanakan atau dicatat tidak ada</li>
+    <li>Akses PIHAK PERTAMA dicabut pada tanggal yang disepakati</li>
+  </ul>
+</section>
+
+<script>
+  // Highlight every [placeholder] so the parties can see what is still to be filled in.
+  (function () {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      if (!/\[[^\]\n]+\]/.test(text)) return;
+      var frag = document.createDocumentFragment(), last = 0, m, re = /\[[^\]\n]+\]/g;
+      while ((m = re.exec(text))) {
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var mark = document.createElement('mark'); mark.className = 'ph'; mark.textContent = m[0];
+        frag.appendChild(mark); last = m.index + m[0].length;
+      }
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  })();
+</script>
+</body>
+</html>
