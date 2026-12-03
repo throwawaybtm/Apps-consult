@@ -27,18 +27,16 @@ SCENES.slice(0, -1).forEach((s) => {
 
 export const CUES: SfxCue[] = [
   ...whooshes,
-  // "Sesudah" card arrives; screenshot swaps (same frames as `swapAt` in scenes.tsx); phones slide in.
-  ...local("S2Sebelum", [72], FILES.pop, 0.2, 8),
-  ...local("S4Tld", [130], FILES.pop, 0.2, 8),
+  // Screenshot swaps (same frames as `swapAt` in scenes.tsx); phones slide in.
   ...local("S5Tdd", [30], FILES.pop, 0.2, 8),
+  ...local("S4Tld", [130], FILES.pop, 0.2, 8),
   ...local("S6Konfirmasi", [110], FILES.click, 0.3, 12),
-  ...local("S9Sppd", [120], FILES.click, 0.3, 12),
+  ...local("S9Sppd", [110], FILES.click, 0.3, 12),
   ...local("S10Rapat", [115], FILES.pop, 0.2, 8),
   ...local("S11Presensi", [60], FILES.pop, 0.2, 8),
-  ...local("S12Notula", [110], FILES.pop, 0.2, 8),
   // Validation and the finished archive: a soft approval bell.
-  ...local("S8Kedatangan", [150], FILES.approval, 0.25, 30),
-  ...local("S9Sppd", [170], FILES.approval, 0.25, 30),
+  ...local("S8Kedatangan", [140], FILES.approval, 0.25, 30),
+  ...local("S9Sppd", [160], FILES.approval, 0.25, 30),
   // Closing screen: a gentle chime, faded out after about 3 seconds.
   { file: FILES.closing, at: startOf("S13Tutup") + 20, volume: 0.3, frames: 100, fadeOut: 45 },
 ];

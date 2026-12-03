@@ -1,12 +1,12 @@
 import React from "react";
 import { AbsoluteFill, Composition, Folder, Series } from "remotion";
-import { S1Title, S2Sebelum, S3Dashboard, S4Tld, S5Tdd, S6Konfirmasi, S7Notifikasi, S8Kedatangan, S9Sppd, S10Rapat, S11Presensi, S12Notula, S13Tutup } from "./scenes";
+import { S1Title, S3Dashboard, S4Tld, S5Tdd, S6Konfirmasi, S7Notifikasi, S8Kedatangan, S9Sppd, S10Rapat, S11Presensi, S12Notula, S12Laporan, S13Tutup } from "./scenes";
 import { SfxTrack } from "./SfxTrack";
 import { C, FPS, HEIGHT, SCENES, TOTAL_FRAMES, WIDTH } from "./theme";
 
-const COMPONENTS: Record<string, React.FC> = { S1Title, S2Sebelum, S3Dashboard, S4Tld, S5Tdd, S6Konfirmasi, S7Notifikasi, S8Kedatangan, S9Sppd, S10Rapat, S11Presensi, S12Notula, S13Tutup };
+const COMPONENTS: Record<string, React.FC> = { S1Title, S3Dashboard, S4Tld, S5Tdd, S6Konfirmasi, S7Notifikasi, S8Kedatangan, S9Sppd, S10Rapat, S11Presensi, S12Notula, S12Laporan, S13Tutup };
 
-// The whole walkthrough: scenes play one after another (about 89 seconds).
+// The whole walkthrough: scenes play one after another (about 82 seconds).
 const SitariDemo: React.FC = () => (
   <AbsoluteFill style={{ background: C.headerTo }}>
     <SfxTrack />

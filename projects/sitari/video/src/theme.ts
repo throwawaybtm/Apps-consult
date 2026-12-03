@@ -25,19 +25,19 @@ export const HEIGHT = 1080;
 
 // Storyboard: scene id, length in frames (30 fps), caption. F-numbers refer to ../../prd.md.
 export const SCENES = [
-  { id: "S1Title", frames: 135, caption: "SI-TARI DISKUM: buku tamu dan rapat internal Dinas Koperasi dan Usaha Mikro Kota Batam." },
-  { id: "S2Sebelum", frames: 210, caption: "Dulu: buku tamu kertas, jadwal manual, bukti SPPD tersebar. Kini semua tercatat di satu aplikasi." },
-  { id: "S3Dashboard", frames: 210, caption: "Dashboard: tamu, rapat, dan Kendali SPPD hari ini dalam satu layar." },
-  { id: "S4Tld", frames: 210, caption: "Rombongan luar daerah mengajukan kunjungan dan mengunggah surat dari formulir daring." },
-  { id: "S5Tdd", frames: 180, caption: "Tamu yang datang langsung cukup memindai QR. Jam kedatangan tercatat otomatis." },
-  { id: "S6Konfirmasi", frames: 210, caption: "Admin memeriksa surat, memilih Bidang Tujuan, lalu mengunggah disposisi." },
-  { id: "S7Notifikasi", frames: 210, caption: "WhatsApp ke penerima tamu, lalu pesan ruangan. Ruangan yang sudah terpakai ditolak." },
-  { id: "S8Kedatangan", frames: 210, caption: "Rombongan presensi lewat QR. Setelah kunjungan, admin memvalidasi daftar hadir." },
-  { id: "S9Sppd", frames: 240, caption: "Foto kegiatan dan catatan; daftar hadir PDF otomatis. Semua dokumen jadi satu arsip PDF." },
-  { id: "S10Rapat", frames: 210, caption: "Jadwal rapat dan kalender agenda, tanpa bentrok ruangan." },
-  { id: "S11Presensi", frames: 240, caption: "Peserta rapat memindai QR dan memilih namanya. Presensi ganda ditolak." },
-  { id: "S12Notula", frames: 210, caption: "E-Notula resmi terisi dari data rapat, dan laporan tamu bulanan siap diunduh." },
-  { id: "S13Tutup", frames: 150, caption: "SI-TARI DISKUM. Semua nama dan data di video ini adalah contoh fiktif." },
+  { id: "S1Title", frames: 120, caption: "SI-TARI DISKUM: buku tamu dan rapat internal Dinas Koperasi dan Usaha Mikro Kota Batam." },
+  { id: "S5Tdd", frames: 195, caption: "Tamu datang, memindai QR di meja depan. Jam kedatangan tercatat otomatis." },
+  { id: "S4Tld", frames: 210, caption: "Rombongan luar daerah mengajukan kunjungan beserta dua surat dari formulir daring." },
+  { id: "S3Dashboard", frames: 165, caption: "Semua tercatat. Dashboard menampilkan tamu, rapat dan Kendali SPPD hari ini." },
+  { id: "S6Konfirmasi", frames: 195, caption: "Admin memeriksa surat, memilih Bidang Tujuan, lalu mengunggah disposisi." },
+  { id: "S7Notifikasi", frames: 210, caption: "PIC bidang menjadi penerima tamu dan ruangan dipesan. WhatsApp saat ini nonaktif: kabari PIC secara manual." },
+  { id: "S8Kedatangan", frames: 195, caption: "Rombongan presensi lewat QR. Setelah kunjungan, admin memvalidasi daftar hadir." },
+  { id: "S9Sppd", frames: 225, caption: "Selesai: foto kegiatan, daftar hadir otomatis, dan semua dokumen jadi satu arsip PDF." },
+  { id: "S10Rapat", frames: 195, caption: "Rapat dijadwalkan di satu daftar dan kalender. Ruangan tidak bisa dipesan ganda." },
+  { id: "S11Presensi", frames: 225, caption: "Peserta memindai QR dan memilih namanya. Presensi ganda ditolak." },
+  { id: "S12Notula", frames: 180, caption: "E-Notula resmi terisi dari data rapat dan presensi, tersimpan sebagai PDF A4." },
+  { id: "S12Laporan", frames: 180, caption: "Laporan bulanan tamu dan rapat siap diunduh sebagai PDF atau gambar." },
+  { id: "S13Tutup", frames: 165, caption: "Mudah, satu tempat. Semua nama dan data di video ini adalah contoh fiktif." },
 ] as const;
 
 export type SceneId = (typeof SCENES)[number]["id"];
