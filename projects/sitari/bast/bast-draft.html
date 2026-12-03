@@ -95,7 +95,7 @@
     <li><b>Buku Tamu dan dashboard</b> (F1, F2): ringkasan hari ini, pencarian, filter tanggal.</li>
     <li><b>Formulir publik</b> (F3, F4): Tamu Luar Daerah (TLD) dengan unggah surat, Tamu Dalam Daerah (TDD) dengan foto kunjungan, dan QR formulir.</li>
     <li><b>Alur kunjungan</b> (F5, F6, F8, F9): konfirmasi, penugasan PIC, disposisi, validasi presensi, SPPD, penyelesaian, dan arsip PDF.</li>
-    <li><b>Notifikasi WhatsApp</b> (F7): tersedia lewat Fonnte, dinonaktifkan saat serah terima (lihat Catatan dan batasan).</li>
+    <li><b>Notifikasi WhatsApp</b> (F7): lewat Fonnte, aktif; dikirim saat admin menekan tombol (lihat Catatan dan batasan).</li>
     <li><b>Rapat</b> (F10 sampai F13): jadwal dan kalender, tunda, jadwalkan ulang, kunci, batalkan, presensi QR, foto rapat, dan E-Notula PDF A4.</li>
     <li><b>Laporan dan tampilan</b> (F14, F15): Laporan Tamu Bulanan (PDF dan PNG), tampilan ponsel dan tablet.</li>
     <li><b>Tambahan setelah PRD:</b> daftar PIC dikelola pada lembar Master_PIC.</li>
@@ -127,12 +127,12 @@
   <ul>
     <li>Pengujian otomatis: 598 dari 598 pengujian lulus pada kode terakhir (30 November 2026), memakai data rekaan.</li>
     <li>Uji coba terpadu pada aplikasi di akun penerima, 27 November 2026 (versi 1): formulir TLD dengan dua surat, formulir TDD, surat tersimpan di folder baru, rapat dan presensi QR, E-Notula PDF, alur kunjungan TLD dari konfirmasi sampai selesai, arsip dan PDF daftar hadir. Semuanya lulus.</li>
-    <li>Pada uji tersebut, teks berawalan rumus (misalnya =1+1) tersimpan sebagai teks biasa, dan WhatsApp tidak mengirim pesan, sesuai rencana.</li>
+    <li>Pada uji tersebut, teks berawalan rumus (misalnya =1+1) tersimpan sebagai teks biasa, dan WhatsApp tidak mengirim pesan, sesuai rencana (saat uji itu WhatsApp masih dinonaktifkan).</li>
     <li>Perbaikan dari putaran uji kualitas tanggal 27 sampai 29 November 2026 sudah digabung ke kode, termasuk kecepatan Admin, pesan di halaman pengganti pop-up, dan tampilan tablet.</li>
   </ul>
   <p class="lead-in"><b>Belum diuji atau belum dilakukan</b></p>
   <ul>
-    <li>WhatsApp dengan nomor sebenarnya (nonaktif sampai PIHAK KEDUA memutuskan).</li>
+    <li>Uji kirim WhatsApp dengan nomor sebenarnya: [tanggal dan hasil].</li>
     <li>Uji penerimaan bersama oleh PIHAK KEDUA: [tanggal].</li>
     <li>Pemeriksaan keamanan dan aksesibilitas akhir sebelum dipakai staf: [diisi].</li>
   </ul>
@@ -163,7 +163,7 @@
   <p class="lead-in"><b>Data dan operasional</b></p>
   <ol start="5">
     <li><b>Basis data adalah salinan</b> dari sistem lama per [tanggal salinan]. Perubahan sesudahnya di sistem lama tidak ikut.</li>
-    <li><b>WhatsApp nonaktif</b> sampai PIHAK KEDUA memutuskan memakai nomor sebenarnya. Basis data berisi nomor telepon tamu yang sebenarnya.</li>
+    <li><b>WhatsApp aktif.</b> Pesan dikirim ke nomor sebenarnya di basis data saat admin menekan tombol. Pengiriman bergantung pada layanan Fonnte, perangkat WhatsApp yang tersambung, dan kuota.</li>
     <li><b>Cadangan dibuat manual</b> (File, Download, .xlsx). Tidak ada cadangan otomatis, dan Google hanya menyimpan riwayat berkas.</li>
     <li><b>Satu akun memegang semuanya.</b> Kehilangan akses ke akun itu berarti kehilangan akses admin. Data pemulihan akun harus selalu mutakhir.</li>
     <li><b>Batas akun Google pribadi.</b> Kuota Apps Script lebih rendah dan aplikasi bisa lebih lambat saat dipakai ramai dibanding akun Workspace.</li>
@@ -223,7 +223,7 @@
     <li>Akses repositori kode sumber diberikan ke PIHAK KEDUA</li>
     <li>Dokumentasi, presentasi, dan video demo diserahkan</li>
     <li>Kata sandi, kode pemulihan, dan token diserahkan terpisah</li>
-    <li>Keputusan WhatsApp (aktif atau nonaktif) tercatat</li>
+    <li>WhatsApp aktif dan hasil uji kirim tercatat</li>
     <li>Status sakelar EVIDENCE_PUBLIC_LINKS tercatat</li>
     <li>PIHAK KEDUA menerima Catatan dan batasan butir 1 sampai 12</li>
     <li>Data uji coba (TEST) dibersihkan</li>
