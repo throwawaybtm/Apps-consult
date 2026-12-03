@@ -46,6 +46,8 @@ const STAFF = [
   ['Andi Firmansyah', 'Pengadministrasi Umum', 'Sekretariat', 'Pengatur (II/c)']
 ];
 const employees = STAFF.map(([nama, jabatan, bidang, pangkat], i) => ({
+  // Leaders for "Pimpinan Rapat", as Master_Pegawai columns J (Urutan_Pimpinan) and K (Unit_Pimpinan).
+  ...(i < 8 ? { pimpinan_no: i + 1, pimpinan_unit: i === 0 ? 'Dinas' : bidang } : {}),
   id: 10001 + i, nip: `19800${String(101 + i).padStart(3, '0')}20100${String(10 + i)}1000`.slice(0, 18),
   nama, jabatan, bidang, pangkat, is_lo: 0, status_aktif: 'Aktif'
 }));

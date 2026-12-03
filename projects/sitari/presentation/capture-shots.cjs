@@ -9,8 +9,7 @@
 //
 // Privacy guard: before each shot, the page text and form values are checked against every
 // real name found in the SITARI repo's tracked directories and config templates. A match
-// aborts the run without printing the name. Tracked files that hard-code officials
-// (RAPAT_PIMPINAN_DIRECTORY) are swapped for fictional names in the browser response only.
+// aborts the run without printing the name.
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
@@ -31,22 +30,13 @@ function realNames() {
     if (!fs.existsSync(p)) return;
     for (const m of fs.readFileSync(p, 'utf8').matchAll(re)) names.add(m[1].split(',')[0].trim());
   };
-  grab('Admin/RapatPimpinan.html', /nama:\s*'([^']+)'/g);
-  grab('Admin/AgendaAttendanceData.js', /nama:\s*'([^']+)'/g);
   for (const f of ['Admin/VisitPicContacts.js.example', 'Tamu-FO/Destinations.js.example', 'Tamu-Luar/Destinations.js.example']) grab('config-templates/' + f, /pic:\s*'([^']+)'/g);
   return [...names].filter(n => n.length >= 5).map(n => n.toLowerCase());
 }
 const DENY = realNames();
-if (DENY.length < 15) throw new Error('Privacy deny-list looks incomplete (' + DENY.length + ').');
-
-const FICTIONAL_PIMPINAN = `const RAPAT_PIMPINAN_DIRECTORY = Object.freeze([
-  { no: 1, nama: 'Drs. Hendra Wijaya, M.Si.', nip: '19800101 200501 1 001', pangkat_golongan: 'Pembina Utama Muda - IV/c', bidang: 'Dinas' },
-  { no: 2, nama: 'Ratna Dewi, S.H., M.H.', nip: '19800102 200501 2 002', pangkat_golongan: 'Pembina Tingkat I - IV/b', bidang: 'Sekretariat' },
-  { no: 3, nama: 'Indah Permatasari, S.Sos.', nip: '19800103 200501 2 003', pangkat_golongan: 'Pembina - IV/a', bidang: 'Bidang Kewirausahaan' },
-  { no: 4, nama: 'Agus Setiawan, S.E., M.M.', nip: '19800104 200501 1 004', pangkat_golongan: 'Pembina - IV/a', bidang: 'Bidang Pemberdayaan dan Perlindungan Koperasi' },
-  { no: 5, nama: 'Siti Rahmawati, S.E.', nip: '19800105 200501 2 005', pangkat_golongan: 'Pembina - IV/a', bidang: 'Bidang Pengawasan Koperasi' },
-  { no: 6, nama: 'Budi Santoso, S.T., M.M.', nip: '19800106 200501 1 006', pangkat_golongan: 'Pembina - IV/a', bidang: 'Bidang Pengembangan Usaha Mikro' }
-]);`;
+// Run only against a clone prepared with `setup-local.js --from-templates` plus fictional-config.cjs,
+// so no real directory exists on disk at all. The deny list catches any template name that slips through.
+if (!DENY.length) throw new Error('Privacy deny-list is empty.');
 
 async function guard(page, name) {
   const text = (await page.evaluate(() => {
@@ -88,15 +78,6 @@ async function rectByText(page, shot, key, tag, text, up = 0) {
 
 async function newPage(browser, opts = {}) {
   const ctx = await browser.newContext({ locale: 'id-ID', timezoneId: 'Asia/Jakarta', viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, ...opts });
-  await ctx.route(/127\.0\.0\.1:\d+\/(\?.*)?$/, async route => {
-    const res = await route.fetch(); let body = await res.text();
-    const re = /const RAPAT_PIMPINAN_DIRECTORY = Object\.freeze\(\[[\s\S]*?\]\.map\(item => Object\.freeze\(item\)\)\);/;
-    if (body.includes('const RAPAT_PIMPINAN_DIRECTORY')) {
-      if (!re.test(body)) throw new Error('Could not swap RAPAT_PIMPINAN_DIRECTORY; refusing to load the page.');
-      body = body.replace(re, () => FICTIONAL_PIMPINAN);
-    }
-    await route.fulfill({ response: res, body });
-  });
   const page = await ctx.newPage();
   await page.clock.setFixedTime(NOW);
   page.on('pageerror', e => console.warn('  pageerror:', e.message));
@@ -263,12 +244,12 @@ const pdfData = (title) => {
 
   // 9 Phones
   const phone = await newPage(browser, { ...devices['iPhone 13'] });
-  await phone.goto(BASE + '/', { waitUntil: 'networkidle' }); await phone.waitForTimeout(1500);
+  await phone.goto(BASE + '/', { waitUntil: 'load', timeout: 90000 }); await phone.waitForTimeout(1500);
   await shoot(phone, 'm-dashboard');
-  await phone.goto(BASE + '/tamu-fo', { waitUntil: 'networkidle' }); await phone.waitForTimeout(800);
+  await phone.goto(BASE + '/tamu-fo', { waitUntil: 'load', timeout: 90000 }); await phone.waitForTimeout(800);
   await phone.fill('#foNama', 'Desi Ratnasari'); await phone.fill('#foJumlah', '2');
   await shoot(phone, 'm-tdd-form');
-  await phone.goto(`${BASE}/?page=presensi&id=${find('Koordinasi Pendataan', '2026-11-24').id}`, { waitUntil: 'networkidle' }); await phone.waitForTimeout(1200);
+  await phone.goto(`${BASE}/?page=presensi&id=${find('Koordinasi Pendataan', '2026-11-24').id}`, { waitUntil: 'load', timeout: 90000 }); await phone.waitForTimeout(1200);
   await phone.selectOption('#selectBidangDiskum', 'Bidang Pengawasan Koperasi').catch(() => {});
   await phone.waitForTimeout(300); await phone.selectOption('#selectPegawaiDiskum', { index: 1 }).catch(() => {});
   await shoot(phone, 'm-presensi');
