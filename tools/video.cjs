@@ -36,7 +36,9 @@ if (require.main === module) {
   }
   const browser = findHeadlessShell();
   const flags = browser ? [`--browser-executable=${browser}`] : [];
-  const r = spawnSync(path.join(ROOT, "node_modules", ".bin", "remotion"), [mode, ...args, ...flags], {
+  // Run the CLI's JavaScript with this Node, so it also works on Windows (no shell shim).
+  const cli = path.join(ROOT, "node_modules", "@remotion", "cli", "remotion-cli.js");
+  const r = spawnSync(process.execPath, [cli, mode, ...args, ...flags], {
     cwd: process.env.INIT_CWD || process.cwd(),
     stdio: "inherit",
   });

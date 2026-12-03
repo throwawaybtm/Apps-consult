@@ -7,6 +7,8 @@ const { spawnSync } = require("node:child_process");
 const { findHeadlessShell } = require("./video.cjs");
 
 const ROOT = path.join(__dirname, "..");
+// Under `npm test`, run npm's own script with this Node: Windows cannot spawn "npm" without a shell.
+const NPM = process.env.npm_execpath ? [process.execPath, [process.env.npm_execpath]] : ["npm", []];
 const ENTRY = path.join(__dirname, "fixtures", "video", "src", "index.ts");
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "vid-"));
 
@@ -32,7 +34,7 @@ test("findHeadlessShell prefers REMOTION_BROWSER_EXECUTABLE", () => {
   assert.equal(findHeadlessShell({ base, env: { REMOTION_BROWSER_EXECUTABLE: "/custom/chrome" } }), "/custom/chrome");
 });
 
-const run = (args) => spawnSync("npm", ["run", "-s", ...args], { cwd: ROOT, encoding: "utf8", timeout: 240000 });
+const run = (args) => spawnSync(NPM[0], [...NPM[1], "run", "-s", ...args], { cwd: ROOT, encoding: "utf8", timeout: 240000 });
 
 test("npm run video renders an MP4 without downloading a browser", () => {
   const out = path.join(tmp(), "fixture.mp4");
