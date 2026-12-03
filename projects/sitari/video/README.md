@@ -6,7 +6,7 @@ Output: `out/sitari-demo.mp4` (committed; re-render it with the command below af
 
 ## Rules it follows
 
-- Only features that exist in the PRD (`../prd.md`); F-numbers are shown as chips on the screen scenes.
+- Only features that exist in the PRD (`../prd.md`); no F-numbers on screen (the video is shown to employees).
 - Story for everyone: guest, meeting, report. Finished-product tone, no pricing.
 - Fictional data only: the screenshots come from SITARI's local preview with a fictional seed (see `../presentation/README.md`); the closing caption says so.
 - Colours and font follow `../DESIGN.md` (Plus Jakarta Sans, the app's own font; TrueType files in `public/fonts/`, SIL OFL).
@@ -36,9 +36,7 @@ Run these from this folder (`projects/sitari/video`).
 
 ```bash
 # after the screenshots change: copy the shots the scenes use
-for f in dashboard tld-form tdd-form buku-tamu visit-konfirmasi-bottom-crop visit-disposisi-crop visit-kedatangan-crop visit-sppd-crop visit-selesai-crop jadwal-rapat kalender-agenda-crop presensi-qr-crop e-notula-crop lainnya m-tdd-form m-presensi; do cp ../presentation/assets/$f.webp public/shots/; done
-# then crop the room-booking part of the NOTIFIKASI tab (leaves out the simulated "sent" lines)
-python -I make-booking-shot.py
+for f in dashboard tld-form tdd-form buku-tamu visit-konfirmasi-bottom-crop visit-disposisi-crop visit-notifikasi-crop visit-kedatangan-crop visit-sppd-crop visit-selesai-crop jadwal-rapat kalender-agenda-crop presensi-qr-crop e-notula-crop lainnya m-tdd-form m-presensi; do cp ../presentation/assets/$f.webp public/shots/; done
 ```
 
 ```bash

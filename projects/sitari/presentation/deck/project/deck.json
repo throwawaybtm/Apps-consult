@@ -11,7 +11,7 @@
       "project/deck.css"
     ]
   },
-  "title": "SI-TARI DISKUM: aplikasi tamu dan rapat",
+  "title": "Perkenalan SI-TARI DISKUM",
   "cover": "cover",
   "order": [
     "cover",
@@ -30,9 +30,7 @@
     "s-notula",
     "s-laporan",
     "keamanan",
-    "serah",
     "harian",
-    "batasan",
     "tutup"
   ],
   "sections": {
@@ -49,7 +47,7 @@
       "start": "s-rapat"
     },
     "s4": {
-      "description": "Keamanan, serah terima, pemakaian, batasan dan dukungan.",
+      "description": "Pemakaian aman, kebiasaan harian dan penutup.",
       "start": "keamanan"
     }
   },

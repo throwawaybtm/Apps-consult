@@ -12,11 +12,11 @@ const Scene: React.FC<{ id: SceneId; background?: string; children: React.ReactN
 
 // A screen scene: left column + one or two screenshots on the right.
 const ScreenScene: React.FC<{
-  id: SceneId; eyebrow: string; title: string; chips: string[]; points: string[];
+  id: SceneId; eyebrow: string; title: string; points: string[];
   shots: string[]; focus?: Array<[number, number]>; swapAt?: number; zoom?: [number, number];
-}> = ({ id, eyebrow, title, chips, points, shots, focus, swapAt, zoom }) => (
+}> = ({ id, eyebrow, title, points, shots, focus, swapAt, zoom }) => (
   <Scene id={id}>
-    <LeftInfo eyebrow={eyebrow} title={title} chips={chips} points={points} />
+    <LeftInfo eyebrow={eyebrow} title={title} points={points} />
     <Shot shots={shots} box={BOX} frames={framesOf(id)} focus={focus} swapAt={swapAt} zoom={zoom} />
   </Scene>
 );
@@ -34,53 +34,53 @@ export const S1Title: React.FC = () => (
 
 // ---- The real screens (fictional data); play order is SCENES in theme.ts ----
 export const S3Dashboard: React.FC = () => (
-  <ScreenScene id="S3Dashboard" eyebrow="DASHBOARD" title="Satu layar untuk hari ini" chips={["F1"]}
+  <ScreenScene id="S3Dashboard" eyebrow="DASHBOARD" title="Satu layar untuk hari ini"
     points={["Tamu hari ini", "Rapat hari ini", "Kendali SPPD"]} shots={["dashboard.webp"]} focus={[[0.5, 0.2]]} zoom={[1, 1.02]} />
 );
 export const S4Tld: React.FC = () => (
-  <ScreenScene id="S4Tld" eyebrow="TAMU LUAR DAERAH" title="Pengajuan kunjungan" chips={["F3", "F2"]}
+  <ScreenScene id="S4Tld" eyebrow="TAMU LUAR DAERAH" title="Pengajuan kunjungan"
     points={["Data rombongan", "Tanggal dan jam", "Surat permohonan dan surat tugas"]} shots={["tld-form.webp", "buku-tamu.webp"]} swapAt={130} focus={[[0.5, 0.8], [0.5, 0.4]]} />
 );
 export const S5Tdd: React.FC = () => (
   <Scene id="S5Tdd">
-    <LeftInfo eyebrow="TAMU DALAM DAERAH" title="Datang langsung, pindai QR" chips={["F4", "F15"]} points={["Pilih Bidang Tujuan", "Nama PIC terlihat", "Jam tercatat otomatis"]} />
+    <LeftInfo eyebrow="TAMU DALAM DAERAH" title="Datang langsung, pindai QR" points={["Pilih Bidang Tujuan", "Nama PIC terlihat", "Jam tercatat otomatis"]} />
     <Shot shots={["tdd-form.webp"]} box={{ left: 640, top: 110, width: 760, height: 700 }} frames={framesOf("S5Tdd")} focus={[[0.5, 0.55]]} zoom={[1, 1.04]} />
     <Phone shot="m-tdd-form.webp" left={1430} top={140} height={680} at={30} />
   </Scene>
 );
 export const S6Konfirmasi: React.FC = () => (
-  <ScreenScene id="S6Konfirmasi" eyebrow="ALUR KUNJUNGAN 1–2" title="Konfirmasi dan disposisi" chips={["F5", "F6"]}
+  <ScreenScene id="S6Konfirmasi" eyebrow="ALUR KUNJUNGAN 1–2" title="Konfirmasi dan disposisi"
     points={["Periksa surat", "Pilih Bidang Tujuan", "Unggah disposisi"]} shots={["visit-konfirmasi-bottom-crop.webp", "visit-disposisi-crop.webp"]} swapAt={110} />
 );
 export const S7Notifikasi: React.FC = () => (
-  <ScreenScene id="S7Notifikasi" eyebrow="PENERIMA TAMU" title="PIC dan ruangan" chips={["F7"]}
-    points={["PIC mengikuti bidang", "Pesan ruangan dan jam", "Bentrok ditolak"]} shots={["visit-booking.webp"]} />
+  <ScreenScene id="S7Notifikasi" eyebrow="ALUR KUNJUNGAN 3" title="WhatsApp dan ruangan"
+    points={["PIC mengikuti bidang", "Kirim WhatsApp satu tombol", "Pesan ruangan dan jam"]} shots={["visit-notifikasi-crop.webp"]} />
 );
 export const S8Kedatangan: React.FC = () => (
-  <ScreenScene id="S8Kedatangan" eyebrow="ALUR KUNJUNGAN 4" title="Kedatangan rombongan" chips={["F8", "F12"]}
+  <ScreenScene id="S8Kedatangan" eyebrow="ALUR KUNJUNGAN 4" title="Kedatangan rombongan"
     points={["Hadir lewat QR", "Belum hadir terlihat", "VALIDASI setelah selesai"]} shots={["visit-kedatangan-crop.webp"]} focus={[[0.5, 0.75]]} />
 );
 export const S9Sppd: React.FC = () => (
-  <ScreenScene id="S9Sppd" eyebrow="ALUR KUNJUNGAN 5–6" title="SPPD dan arsip" chips={["F9"]}
+  <ScreenScene id="S9Sppd" eyebrow="ALUR KUNJUNGAN 5–6" title="SPPD dan arsip"
     points={["Foto kegiatan", "Daftar hadir otomatis", "Unduh satu PDF"]} shots={["visit-sppd-crop.webp", "visit-selesai-crop.webp"]} swapAt={110} />
 );
 export const S10Rapat: React.FC = () => (
-  <ScreenScene id="S10Rapat" eyebrow="JADWAL RAPAT" title="Rapat tanpa bentrok" chips={["F10", "F11"]}
+  <ScreenScene id="S10Rapat" eyebrow="JADWAL RAPAT" title="Rapat tanpa bentrok"
     points={["Empat ruangan", "Tunda, ulang, kunci, batal", "Kalender agenda"]} shots={["jadwal-rapat.webp", "kalender-agenda-crop.webp"]} swapAt={115} focus={[[0.5, 0.3], [0.5, 0.5]]} />
 );
 export const S11Presensi: React.FC = () => (
   <Scene id="S11Presensi">
-    <LeftInfo eyebrow="PRESENSI" title="Cukup pindai QR" chips={["F12"]} points={["QR di layar rapat", "Pilih nama sendiri", "NIP dan jabatan terisi"]} />
+    <LeftInfo eyebrow="PRESENSI" title="Cukup pindai QR" points={["QR di layar rapat", "Pilih nama sendiri", "NIP dan jabatan terisi"]} />
     <Shot shots={["presensi-qr-crop.webp"]} box={{ left: 680, top: 110, width: 700, height: 720 }} frames={framesOf("S11Presensi")} />
     <Phone shot="m-presensi.webp" left={1420} top={110} height={700} at={60} />
   </Scene>
 );
 export const S12Notula: React.FC = () => (
-  <ScreenScene id="S12Notula" eyebrow="NOTULA" title="E-Notula resmi" chips={["F13"]}
+  <ScreenScene id="S12Notula" eyebrow="NOTULA" title="E-Notula resmi"
     points={["Format A4", "Peserta dari presensi", "Tersimpan di agenda"]} shots={["e-notula-crop.webp"]} focus={[[0.5, 0.3]]} />
 );
 export const S12Laporan: React.FC = () => (
-  <ScreenScene id="S12Laporan" eyebrow="LAPORAN" title="Laporan bulanan" chips={["F14", "F19"]}
+  <ScreenScene id="S12Laporan" eyebrow="LAPORAN" title="Laporan bulanan"
     points={["Tamu dan rapat", "Pilih bulan", "PDF atau gambar PNG"]} shots={["lainnya.webp"]} focus={[[0.5, 0.45]]} />
 );
 

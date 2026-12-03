@@ -25,19 +25,19 @@ export const HEIGHT = 1080;
 
 // Storyboard: scene id, length in frames (30 fps), caption. F-numbers refer to ../../prd.md.
 export const SCENES = [
-  { id: "S1Title", frames: 120, caption: "SI-TARI DISKUM: buku tamu dan rapat internal Dinas Koperasi dan Usaha Mikro Kota Batam." },
+  { id: "S1Title", frames: 120, caption: "Perkenalkan SI-TARI DISKUM: aplikasi buku tamu dan rapat internal kita." },
   { id: "S5Tdd", frames: 195, caption: "Tamu datang, memindai QR di meja depan. Jam kedatangan tercatat otomatis." },
   { id: "S4Tld", frames: 210, caption: "Rombongan luar daerah mengajukan kunjungan beserta dua surat dari formulir daring." },
   { id: "S3Dashboard", frames: 165, caption: "Semua tercatat. Dashboard menampilkan tamu, rapat dan Kendali SPPD hari ini." },
   { id: "S6Konfirmasi", frames: 195, caption: "Admin memeriksa surat, memilih Bidang Tujuan, lalu mengunggah disposisi." },
-  { id: "S7Notifikasi", frames: 210, caption: "PIC bidang menjadi penerima tamu dan ruangan dipesan. WhatsApp saat ini nonaktif: kabari PIC secara manual." },
+  { id: "S7Notifikasi", frames: 210, caption: "Admin mengirim WhatsApp ke PIC bidang dan narahubung tamu langsung dari aplikasi, lalu memesan ruangan." },
   { id: "S8Kedatangan", frames: 195, caption: "Rombongan presensi lewat QR. Setelah kunjungan, admin memvalidasi daftar hadir." },
   { id: "S9Sppd", frames: 225, caption: "Selesai: foto kegiatan, daftar hadir otomatis, dan semua dokumen jadi satu arsip PDF." },
   { id: "S10Rapat", frames: 195, caption: "Rapat dijadwalkan di satu daftar dan kalender. Ruangan tidak bisa dipesan ganda." },
   { id: "S11Presensi", frames: 225, caption: "Peserta memindai QR dan memilih namanya. Presensi ganda ditolak." },
   { id: "S12Notula", frames: 180, caption: "E-Notula resmi terisi dari data rapat dan presensi, tersimpan sebagai PDF A4." },
   { id: "S12Laporan", frames: 180, caption: "Laporan bulanan tamu dan rapat siap diunduh sebagai PDF atau gambar." },
-  { id: "S13Tutup", frames: 165, caption: "Mudah, satu tempat. Semua nama dan data di video ini adalah contoh fiktif." },
+  { id: "S13Tutup", frames: 165, caption: "Mudah, satu tempat. Mari gunakan SI-TARI DISKUM. (Nama dan data di video hanya contoh.)" },
 ] as const;
 
 export type SceneId = (typeof SCENES)[number]["id"];

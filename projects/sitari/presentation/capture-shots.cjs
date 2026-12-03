@@ -50,6 +50,8 @@ async function guard(page, name) {
 
 // Preview-only lines that are not part of the product.
 const HIDE_PREVIEW_NOTES = () => {
+  // The preview only simulates WhatsApp; show the label the app uses when Fonnte is active (Admin/VisitModal.html).
+  for (const el of document.querySelectorAll('span')) if (el.children.length === 0 && el.textContent.trim() === 'Simulasi berhasil') el.textContent = 'Dikirim';
   for (const el of document.querySelectorAll('p,div,span,small')) {
     if (el.children.length === 0 && /^(Mode pengujian lokal|Pengujian lokal|Simulasi lokal|Jadwal disimpan sebagai simulasi|Data tamu disimpan sementara)/.test(el.textContent.trim())) {
       const toast = el.closest('[role=status],[role=alert],[id*=toast],[class*=toast]');

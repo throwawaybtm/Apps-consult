@@ -19,7 +19,7 @@ Source: release repo `sitari-diskum-v3-release26112026`, `origin/main` at `2acab
 | Anonymous form text is protected against spreadsheet formulas | `docs/NEW_ACCOUNT_SETUP.md` limit 10 |
 | Optional switch `EVIDENCE_PUBLIC_LINKS` (off unless exactly `true`) | `Admin/VisitWorkflowStorage.js:247-253` |
 | Admin is open by link, no login (`ADMIN_DEMO_MODE`) | `docs/NEW_ACCOUNT_SETUP.md` Decisions; `Admin/VisitWorkflowStorage.js:48` |
-| WhatsApp off at handover; the workflow continues and the button reads **Notifikasi dilewati (Fonnte nonaktif)** | `Admin/VisitNotifications.js:13-27`, `Admin/VisitModal.html:765-783` |
+| WhatsApp can be switched off; then the workflow continues and the button reads **Notifikasi dilewati (Fonnte nonaktif)** | `Admin/VisitNotifications.js:13-27`, `Admin/VisitModal.html:765-783` |
 
 ## Visit statuses the app shows
 
@@ -56,5 +56,5 @@ Admin open to anyone with the link; letters viewable by link; no audit of who di
 
 ## Assumed, not checked
 
-- The handover copy has WhatsApp off and `EVIDENCE_PUBLIC_LINKS` off (documented decision / default; live Script Properties not read).
+- WhatsApp is active (owner statement, 3 December 2026; this replaces the "off at handover" note in the release docs). `EVIDENCE_PUBLIC_LINKS` is off (default). Live Script Properties not read.
 - The live deployment runs this `main` (not checked).

@@ -104,17 +104,12 @@ export const Phone: React.FC<{ shot: string; left: number; top: number; height?:
   );
 };
 
-// ---- Left column of a screen scene: what this is, and the PRD features it shows ----
-export const LeftInfo: React.FC<{ eyebrow: string; title: string; chips: string[]; points?: string[] }> = ({ eyebrow, title, chips, points = [] }) => {
+// ---- Left column of a screen scene: what this screen is ----
+export const LeftInfo: React.FC<{ eyebrow: string; title: string; points?: string[] }> = ({ eyebrow, title, points = [] }) => {
   const frame = useCurrentFrame();
   const t = interpolate(frame, [4, 20], [0, 1], { ...clampX, easing: out });
   return (
     <div style={{ position: "absolute", left: 96, top: 96, width: 500, opacity: t, translate: `0px ${interpolate(t, [0, 1], [16, 0])}px` }}>
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        {chips.map((c) => (
-          <div key={c} style={{ background: C.white, color: C.primary, border: "3px solid #99D5C3", borderRadius: 999, padding: "4px 20px", fontSize: 30, fontWeight: 800 }}>{c}</div>
-        ))}
-      </div>
       <div style={{ marginTop: 24, fontSize: 28, fontWeight: 700, letterSpacing: 2, color: C.accentStrong }}>{eyebrow}</div>
       <div style={{ marginTop: 10, fontSize: 58, lineHeight: 1.08, fontWeight: 800, color: C.heading, letterSpacing: -1 }}>{title}</div>
       <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 14 }}>

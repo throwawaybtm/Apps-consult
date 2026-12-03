@@ -1,6 +1,6 @@
 # SITARI presentation (source)
 
-"SI-TARI DISKUM: aplikasi tamu dan rapat", 20 slides in Indonesian, no pricing, 16:9. A **finished product** story for leaders and staff. Updated 3 December 2026 against the release repo (`../research/whats-new-for-docs.md`).
+"Perkenalan SI-TARI DISKUM", 18 slides in Indonesian, no pricing, 16:9. A **finished app** introduction for the client to show other employees. WhatsApp is active (owner, 3 December 2026); no PRD F-numbers on screen. Updated 3 December 2026 against the release repo (`../research/whats-new-for-docs.md`).
 
 Exports in this folder: `sitari-presentasi.pdf` (slides) and `catatan-pembicara.pdf` (speaker notes).
 
@@ -44,7 +44,7 @@ python3 -I projects/sitari/presentation/to-webp.py
 Rules the scripts enforce:
 - **Never the live deployment.** `capture-shots.cjs` refuses any URL other than `127.0.0.1`/`localhost`. Nothing writes to the SITARI app's Sheets, Drive or Fonnte, and nothing is pushed to its repo; only gitignored local config in the clone is written, and the script checks the clone has no tracked changes.
 - **Fictional data only.** The SITARI repo's config templates carry real PIC names, and `Admin/RapatPimpinan.html` and `Admin/AgendaAttendanceData.js` hard-code 13 officials' names and NIPs. The PIC names are replaced in the gitignored local copies; the officials list is swapped for fictional names in the browser response only. Before every shot, the page text and form values are checked against all those real names, and the run aborts on a match without printing the name.
-- **Preview-only lines are hidden** ("Mode pengujian lokal…", "Simulasi lokal…" toasts), because they are not part of the product. The deck's NOTIFIKASI slide says in its footer that WhatsApp is simulated in the preview.
+- **Preview-only lines are hidden** ("Mode pengujian lokal…", "Simulasi lokal…" toasts), because they are not part of the product. The preview simulates WhatsApp, so the capture shows the label the app uses when Fonnte is active ("Dikirim"); no message is sent.
 - **Not captured:** the "Buat Agenda Rapat Baru" form, because it wrongly shows the "Agenda rapat ini sudah dikunci" notice on a new meeting (`#meetingEditLockBanner` has `hidden`, but its Tailwind `flex` class overrides it). This is a bug in the app, reported to the owner, not hidden in our captures.
 
 ## Images

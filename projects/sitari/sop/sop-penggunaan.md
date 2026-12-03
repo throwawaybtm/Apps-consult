@@ -95,7 +95,7 @@ Tab berikutnya terbuka setelah tahap sebelumnya selesai.
 1. Periksa data rombongan dan kedua surat.
 2. Tekan **Pilih Bidang Tujuan**, centang satu atau lebih bidang, tekan **Simpan Bidang Tujuan**.
 3. Bila tanggal atau jam berubah, tekan **Ganti Jadwal**, lalu **Simpan Perubahan Jadwal**.
-4. Tombol **Kirim Notifikasi Narahubung** mengabari narahubung tamu (lihat 5.3 tentang WhatsApp).
+4. Tombol **Kirim Notifikasi Narahubung** mengirim WhatsApp ke narahubung tamu berisi kepastian jadwal, lokasi dan pejabat penerima.
 5. Tekan **KONFIRMASI**. Tombol berubah menjadi **Dikonfirmasi**. Status masih **Menunggu Konfirmasi** sampai disposisi disimpan.
 
 ![Tab KONFIRMASI](img/visit-konfirmasi-crop.jpg)
@@ -108,8 +108,8 @@ Tab berikutnya terbuka setelah tahap sebelumnya selesai.
 
 ### 5.3 NOTIFIKASI dan ruangan
 
-1. Tekan **Kirim Notifikasi**.
-2. Saat serah terima, **WhatsApp nonaktif**. Tombol menjadi **Notifikasi dilewati (Fonnte nonaktif)**. Tidak ada pesan terkirim. **Hubungi PIC dan narahubung tamu secara manual.**
+1. Tekan **Kirim Notifikasi**. Setiap PIC penerima tamu mendapat pesan WhatsApp berisi instansi, nomor surat, agenda, waktu dan narahubung tamu.
+2. Pastikan status setiap PIC **Dikirim**. Bila muncul pesan gagal, periksa nomor PIC lalu ulangi; bila tetap gagal, hubungi langsung.
 3. Pilih **Ruangan**, **Tanggal Kegiatan**, **Jam Mulai** dan **Jam Selesai**.
 4. Tekan **Simpan Jadwal Kunjungan**. Status menjadi **Menunggu Kedatangan**. Agenda muncul di **Jadwal Rapat**.
 
@@ -253,7 +253,7 @@ Tidak ada backup otomatis. Lakukan **setiap minggu**.
 | "Presensi dibuka mulai …" | Belum tanggal rapat | Presensi pada hari rapat |
 | "Presensi atas nama … sudah tercatat" | Sudah presensi | Tidak perlu diulang |
 | QR tidak muncul | Internet putus atau layanan gambar QR tidak bisa diakses | Periksa koneksi, buka ulang |
-| WhatsApp tidak terkirim | WhatsApp nonaktif | Hubungi lewat telepon atau pesan manual |
+| WhatsApp tidak terkirim | Nomor salah, perangkat WhatsApp layanan terputus, atau kuota habis | Periksa nomor, ulangi, hubungi pengelola aplikasi; sementara itu kabari lewat telepon |
 | File lama tidak bisa dibuka | File lama masih milik akun lama | Minta pengelola memindahkan kepemilikan file |
 | Dokumen kosong | Unggahan gagal | Periksa ukuran file, unggah ulang |
 | Aplikasi terasa lambat | Batas layanan akun Google gratis | Tunggu sebentar, coba lagi |

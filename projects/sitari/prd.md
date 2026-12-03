@@ -85,7 +85,7 @@ Kriteria ditulis sebagai "Diberikan … ketika … maka …" dan menggambarkan p
 - *Kriteria:* Diberikan kunjungan belum dikonfirmasi, maka disposisi tidak dapat disimpan.
 
 ### F7 Notifikasi WhatsApp dan pemesanan ruangan
-- **Saat serah terima WhatsApp nonaktif**: alur tetap berjalan dan tombol menunjukkan "Notifikasi dilewati (Fonnte nonaktif)". Bila diaktifkan:
+- **WhatsApp aktif** (keterangan pemilik, 3 Desember 2026). Bila dinonaktifkan lewat pengaturan, alur tetap berjalan dan tombol menunjukkan "Notifikasi dilewati (Fonnte nonaktif)".
 - Tab **NOTIFIKASI**: kirim WhatsApp (melalui Fonnte) ke **setiap PIC** dengan instansi, nomor surat, agenda, waktu dan narahubung tamu. Narahubung tamu menerima pesan kepastian jadwal, lokasi dan pejabat penerima.
 - Setelah semua PIC diberi tahu, admin memesan **ruangan, tanggal dan jam**. Agenda kunjungan otomatis muncul di Jadwal Rapat. Status menjadi **Menunggu Kedatangan**.
 - Jika pengiriman gagal, status kunjungan tidak mundur; pengiriman dapat diulang.
