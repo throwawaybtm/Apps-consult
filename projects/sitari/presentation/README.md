@@ -1,8 +1,17 @@
 # SITARI presentation (source)
 
-"SI-TARI DISKUM: aplikasi tamu dan rapat", 25 slides in Indonesian, no pricing. It presents the **finished trial app** to everyone at the Dinas: first why it helps, then everyday staff use. It lives as a Slides artifact; this folder is the source, versioned with the PRD.
+"SI-TARI DISKUM: aplikasi tamu dan rapat", 20 slides in Indonesian, no pricing, 16:9. A **finished product** story for leaders and staff. Updated 3 December 2026 against the release repo (`../research/whats-new-for-docs.md`).
 
-Published at: https://claude.ai/artifact/Uia2HBiooywZR7bKedqzch (private; share it from the page's Share menu, export to PowerPoint or PDF from the page).
+Exports in this folder: `sitari-presentasi.pdf` (slides) and `catatan-pembicara.pdf` (speaker notes).
+
+```bash
+python -I projects/sitari/presentation/make-images.py
+node projects/sitari/presentation/build-deck.cjs
+npm run build:pdf -- projects/sitari/presentation/deck-print.html projects/sitari/presentation/sitari-presentasi.pdf
+npm run build:pdf -- projects/sitari/presentation/catatan-pembicara.html
+```
+
+The earlier published Slides artifact (https://claude.ai/artifact/Uia2HBiooywZR7bKedqzch) still shows the **old** 25-slide version with old screenshots; it was not republished. Rebuild screenshots only from a throwaway SITARI clone prepared with `setup-local.js --from-templates`, never from a PC checkout that holds real private files.
 
 ## Contents
 
