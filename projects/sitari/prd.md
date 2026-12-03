@@ -2,7 +2,7 @@
 
 Dinas Koperasi dan Usaha Mikro Kota Batam
 
-Tanggal: 24 November 2026 · Status: **as-built**. Dokumen ini mencatat aplikasi yang **sudah dibuat dan berjalan sebagai uji coba** (`sitari-diskum-v3`, Admin v57). Isinya diambil dari kode dan dari pratinjau lokal dengan data fiktif (`research/codebase-map.md`). Dokumen ini bukan usulan yang menunggu persetujuan.
+Tanggal: 3 Desember 2026 · Status: **as-built**. Dokumen ini mencatat aplikasi yang **sudah dibuat** (rilis serah terima, `main` per 3 Desember 2026). Isinya diambil dari kode dan dari pratinjau lokal dengan data fiktif (`research/whats-new-for-docs.md`). Dokumen ini bukan usulan yang menunggu persetujuan.
 
 ## 1. Masalah dan tujuan
 
@@ -47,6 +47,9 @@ Tanggal: 24 November 2026 · Status: **as-built**. Dokumen ini mencatat aplikasi
 | F14 | QR formulir tamu dan Laporan Tamu Bulanan (PDF/PNG) | Admin, Pimpinan |
 | F15 | Tampilan ponsel | Semua |
 | F16 | Pengamanan data dan akses | Semua |
+| F17 | Data master (pegawai, PIC, pimpinan rapat) | Admin |
+| F18 | Batalkan dan pulihkan kunjungan | Admin |
+| F19 | Laporan Rapat Internal (PDF/PNG) | Admin, Pimpinan |
 
 ## 4. Kebutuhan dan kriteria penerimaan per fitur
 
@@ -55,8 +58,8 @@ Kriteria ditulis sebagai "Diberikan … ketika … maka …" dan menggambarkan p
 ### F1 Dashboard ringkasan hari ini
 - Empat kartu: **Tamu Hari Ini** (dan total tercatat), **Tipe Kedatangan** (Luar vs FO), **Rapat Hari Ini** (tanpa agenda yang ditunda), **Kendali SPPD** (yang belum lengkap vs "Sah & Terverifikasi").
 - Daftar **Kunjungan Tamu Terbaru** (5 terakhir) dengan tombol Detail, dan daftar **Rapat Hari Ini** dengan ruangan, jam, penyelenggara dan pimpinan.
-- Jam WIB tampil di kepala halaman; pendaftaran tamu baru muncul tanpa memuat ulang.
-- *Kriteria:* Diberikan tamu baru mengisi formulir TDD, ketika dashboard sedang terbuka, maka angka Tamu Hari Ini bertambah dan tamu itu muncul di Kunjungan Tamu Terbaru dalam beberapa detik.
+- Jam WIB tampil di kepala halaman; data tamu baru tampil setelah halaman dimuat ulang.
+- *Kriteria:* Diberikan tamu baru mengisi formulir TDD, ketika admin memuat ulang dashboard, maka angka Tamu Hari Ini bertambah dan tamu itu muncul di Kunjungan Tamu Terbaru.
 
 ### F2 Buku Tamu digital
 - Satu tabel untuk TLD dan TDD: ID & waktu, asal instansi, nama & WhatsApp, Bidang Tujuan & agenda, Penerima Tamu, status, aksi.
@@ -82,6 +85,7 @@ Kriteria ditulis sebagai "Diberikan … ketika … maka …" dan menggambarkan p
 - *Kriteria:* Diberikan kunjungan belum dikonfirmasi, maka disposisi tidak dapat disimpan.
 
 ### F7 Notifikasi WhatsApp dan pemesanan ruangan
+- **Saat serah terima WhatsApp nonaktif**: alur tetap berjalan dan tombol menunjukkan "Notifikasi dilewati (Fonnte nonaktif)". Bila diaktifkan:
 - Tab **NOTIFIKASI**: kirim WhatsApp (melalui Fonnte) ke **setiap PIC** dengan instansi, nomor surat, agenda, waktu dan narahubung tamu. Narahubung tamu menerima pesan kepastian jadwal, lokasi dan pejabat penerima.
 - Setelah semua PIC diberi tahu, admin memesan **ruangan, tanggal dan jam**. Agenda kunjungan otomatis muncul di Jadwal Rapat. Status menjadi **Menunggu Kedatangan**.
 - Jika pengiriman gagal, status kunjungan tidak mundur; pengiriman dapat diulang.
@@ -99,7 +103,7 @@ Kriteria ditulis sebagai "Diberikan … ketika … maka …" dan menggambarkan p
 
 ### F10 Jadwal Rapat dan Kalender Agenda
 - Daftar agenda rapat internal dan kunjungan dengan ruangan, status, tanggal/jam, penyelenggara dan pimpinan; pencarian dan filter tanggal.
-- **Jadwalkan Rapat**: judul, ruangan, tanggal, jam mulai/selesai, bidang penyelenggara, pimpinan rapat, agenda. Pemakaian ruangan ganda dan kelebihan kapasitas ditolak.
+- **Jadwalkan Rapat**: judul, ruangan, tanggal, jam mulai/selesai, bidang penyelenggara, pimpinan rapat, agenda. Pemakaian ruangan ganda ditolak. Kelebihan kapasitas diperiksa saat memesan ruangan untuk kunjungan.
 - **Kalender Agenda** bulanan: tanggal yang memiliki agenda diberi warna, hari ini ditandai.
 - Ruangan: Ruang Rapat Utama Diskum (50 orang), Ruangan Bidang Koperasi & UMKM (5), Ruang Rapat Pimpinan / Kadis (10), Ruangan Rapat UPTD PLUT KUMKM.
 - *Kriteria:* Diberikan rapat 13.30–15.00 di Ruang Rapat Utama, ketika rapat lain dijadwalkan 14.00 di ruangan yang sama, maka penyimpanan ditolak.
@@ -116,11 +120,11 @@ Kriteria ditulis sebagai "Diberikan … ketika … maka …" dan menggambarkan p
 - *Kriteria:* Diberikan pegawai sudah presensi pukul 07.52, ketika ia mengisi lagi, maka sistem menjawab bahwa presensinya sudah tercatat pukul 07.52 WIB.
 
 ### F13 Foto rapat dan E-Notula
-- Unggah foto rapat di Edit Rapat. **E-Notula** disusun di aplikasi dan dicetak sebagai **PDF A4** resmi; untuk rapat internal minimal satu foto harus ada lebih dulu. Menyimpan E-Notula menandai agenda Selesai.
+- Unggah foto rapat di Edit Rapat (1–5 foto per unggahan, 5 MB per foto, 10 MB per unggahan, 10 foto per agenda); foto dapat dihapus dan berkasnya masuk Trash Drive. E-notula juga dapat diunggah sebagai berkas. **E-Notula** disusun di aplikasi dan dicetak sebagai **PDF A4** resmi; untuk rapat internal minimal satu foto harus ada lebih dulu. Menyimpan E-Notula menandai agenda Selesai.
 - *Kriteria:* Diberikan rapat internal tanpa foto, ketika E-Notula disimpan, maka sistem meminta foto rapat terlebih dahulu.
 
 ### F14 QR formulir tamu dan Laporan Tamu Bulanan
-- **QR Formulir Tamu** untuk TDD dan TLD (dicetak untuk meja depan) beserta tautannya.
+- **QR Formulir Tamu** untuk TDD dan TLD (dicetak untuk meja depan) beserta tautannya. Gambar QR dibuat oleh layanan luar `api.qrserver.com`.
 - **Laporan Tamu Bulanan**: pilih bulan, filter Semua / TLD / TDD, unduh **PDF** atau **gambar PNG** (laporan panjang dipecah menjadi beberapa gambar).
 - *Kriteria:* Diberikan filter TLD dan bulan November 2026, ketika diunduh PDF, maka berkas hanya memuat kunjungan TLD bulan itu.
 
@@ -132,6 +136,19 @@ Kriteria ditulis sebagai "Diberikan … ketika … maka …" dan menggambarkan p
 - Setiap fungsi Admin diperiksa di server (`requireVisitAdmin_`, gagal-tertutup). Setiap penulisan memakai kunci (lock) dan pemeriksaan versi, sehingga dua admin tidak saling menimpa.
 - Formulir publik tidak pernah menerima nomor WhatsApp PIC atau tautan dokumen internal. Token Fonnte disimpan di Script Properties, tidak di kode.
 - *Kriteria:* Diberikan data kunjungan sudah diubah admin lain, ketika admin menyimpan dari layar lama, maka muncul "Data sudah berubah. Muat ulang sebelum menyimpan."
+
+### F17 Data master
+- `Master_PIC` (bidang, nama PIC, nomor WhatsApp, aktif) dan `Master_Pegawai` (termasuk pimpinan rapat, kolom `Urutan_Pimpinan` dan `Unit_Pimpinan`) diubah langsung di spreadsheet.
+- Daftar OPD dan ruangan rapat bersifat tetap di aplikasi; penambahan memerlukan pengembang.
+- *Kriteria:* Diberikan nama PIC diganti di `Master_PIC`, ketika formulir TDD dibuka lebih dari 2 menit kemudian, maka nama baru tampil.
+
+### F18 Batalkan dan pulihkan kunjungan
+- **Batalkan Kunjungan** (TLD hanya sebelum tamu tiba dan tanpa presensi; TDD tanpa presensi atau foto); jadwal ruangan dibebaskan. **Pulihkan** mengembalikan status sebelumnya.
+- *Kriteria:* Diberikan kunjungan sudah divalidasi kedatangannya, maka tidak dapat dibatalkan.
+
+### F19 Laporan Rapat Internal
+- Pilih bulan, bidang dan ruangan; unduh **PDF** atau **Gambar (PNG)** berisi rapat terlaksana dan peserta hadir.
+- *Kriteria:* Diberikan filter satu bidang, maka laporan hanya memuat rapat bidang itu.
 
 ## 5. Di luar cakupan (versi ini)
 
@@ -156,13 +173,13 @@ Kriteria ditulis sebagai "Diberikan … ketika … maka …" dan menggambarkan p
 - **Platform:** Google Apps Script, Google Sheets sebagai basis data, Google Drive untuk dokumen; tanpa server berbayar. WhatsApp melalui layanan pihak ketiga Fonnte (nomor WhatsApp milik Dinas).
 - **Perangkat:** peramban modern di komputer dan ponsel.
 - **Waktu dan bahasa:** WIB (Asia/Jakarta), Bahasa Indonesia.
-- **Data pribadi:** nama, nomor WhatsApp dan dokumen tamu hanya untuk keperluan kunjungan; dokumen di folder Drive Dinas, tidak dibagikan sebagai tautan publik.
+- **Data pribadi:** nama, nomor WhatsApp dan dokumen tamu hanya untuk keperluan kunjungan; dokumen disimpan di Google Drive aplikasi. **Surat permohonan dan surat tugas TLD dapat dilihat oleh siapa pun yang memegang tautannya.** Bukti kegiatan privat, kecuali opsi `EVIDENCE_PUBLIC_LINKS` diaktifkan. Halaman presensi publik menampilkan nama, NIP dan jabatan pegawai.
 
 ## 8. Hal yang perlu diselesaikan sebelum rilis resmi
 
 | No. | Hal | Penanggung jawab |
 |---|---|---|
-| 1 | **Akses Admin dibatasi** (saat ini dashboard Admin uji coba dapat dibuka tanpa login) | Pemilik aplikasi |
+| 1 | Akses Admin **dibuka lewat tautan tanpa login** (keputusan klien, 26 November 2026); tautan diperlakukan seperti kunci | Dinas |
 | 2 | Nomor WhatsApp Layanan milik Dinas dan Fonnte diaktifkan | Dinas, pemilik aplikasi |
 | 3 | Kebijakan retensi data tamu dan dokumen | Dinas |
 | 4 | Data uji coba dibersihkan; data pegawai resmi diimpor | Pemilik aplikasi |
