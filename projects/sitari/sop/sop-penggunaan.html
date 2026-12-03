@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Penggunaan (SOP) SI-TARI DISKUM</title>
+<style>
+@font-face{font-family:"Jakarta";font-weight:400;src:url("../video/public/fonts/PlusJakartaSans-400.ttf") format("truetype")}
+@font-face{font-family:"Jakarta";font-weight:600;src:url("../video/public/fonts/PlusJakartaSans-600.ttf") format("truetype")}
+@font-face{font-family:"Jakarta";font-weight:700;src:url("../video/public/fonts/PlusJakartaSans-700.ttf") format("truetype")}
+@font-face{font-family:"Jakarta";font-weight:800;src:url("../video/public/fonts/PlusJakartaSans-800.ttf") format("truetype")}
+@page{size:A4;margin:16mm 16mm 18mm;@bottom-right{content:counter(page) " / " counter(pages);font:8pt "Jakarta";color:#475569}@bottom-left{content:"Panduan SI-TARI DISKUM";font:8pt "Jakarta";color:#475569}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:9.5pt/1.5 "Jakarta",sans-serif;color:#1e293b;background:#fff}
+main{max-width:178mm;margin:0 auto}
+@media screen{main{padding:8mm 4mm}}
+h1{font-size:19pt;line-height:1.2;color:#064e3b;margin-bottom:2mm}
+h2{font-size:13pt;line-height:1.3;color:#064e3b;border-bottom:.5mm solid #10b981;padding-bottom:1mm;margin:6mm 0 2.5mm;break-after:avoid}
+h3{font-size:10.5pt;color:#0f172a;margin:4mm 0 1.5mm;break-after:avoid}
+p{margin-bottom:2mm}
+blockquote{background:#ecfdf5;border-left:1mm solid #047857;border-radius:2mm;padding:2.5mm 3.5mm;margin:2mm 0 3mm}
+ul,ol{padding-left:6mm;margin-bottom:2.5mm}
+li{margin-bottom:.8mm;break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:1mm 0 3mm;font-size:8.5pt;line-height:1.4}
+th,td{border:.25mm solid #cbd5e1;padding:1.3mm 2mm;text-align:left;vertical-align:top}
+th{background:#064e3b;color:#fff;font-weight:700}
+tr{break-inside:avoid}
+tbody tr:nth-child(even){background:#f4f7fa}
+figure{margin:2mm 0 3.5mm;text-align:center;break-inside:avoid}
+figure img{max-width:100%;max-height:70mm;border:.25mm solid #cbd5e1;border-radius:2mm}
+figure.phone img{max-height:80mm}
+figcaption{font-size:7.5pt;color:#475569}
+mark{background:#fef3c7;color:#78350f;border-radius:1mm;padding:0 .8mm}
+</style>
+</head>
+<body>
+<main>
+<h1>Panduan Penggunaan (SOP) SI-TARI DISKUM</h1>
+<p>Sistem Informasi Tamu &amp; Rapat Internal · Dinas Koperasi dan Usaha Mikro Kota Batam · versi aplikasi 3 Desember 2026</p>
+<blockquote>Untuk petugas front office, PIC, admin bidang dan pengelola aplikasi. Ini panduan pemakaian, bukan peraturan resmi Dinas. Semua nama dan data pada gambar adalah <strong>fiktif</strong>.</blockquote>
+<h2>1. Apa itu SI-TARI</h2>
+<p>SI-TARI adalah aplikasi web untuk:</p>
+<ul><li>mencatat tamu <strong>Tamu Luar Daerah (TLD)</strong> dan <strong>Tamu Dalam Daerah (TDD)</strong> dalam satu Buku Tamu;</li><li>mengurus kunjungan TLD dari konfirmasi sampai arsip;</li><li>menjadwalkan rapat, mencatat presensi lewat QR, dan membuat E-Notula;</li><li>mengunduh laporan bulanan tamu dan rapat.</li></ul>
+<p>Data disimpan di Google Sheets. Dokumen dan foto disimpan di Google Drive.</p>
+<h2>2. Cara membuka</h2>
+<table><thead><tr><th scope="col">Yang dibuka</th><th scope="col">Tautan</th><th scope="col">Untuk siapa</th></tr></thead><tbody><tr><td>Aplikasi Admin</td><td><mark>[tautan Admin]</mark></td><td>Petugas saja</td></tr><tr><td>Formulir TLD</td><td><mark>[tautan formulir TLD]</mark></td><td>Rombongan luar daerah</td></tr><tr><td>Formulir TDD</td><td><mark>[tautan formulir TDD]</mark></td><td>Tamu yang datang</td></tr><tr><td>Presensi rapat</td><td>QR dari aplikasi Admin</td><td>Peserta rapat</td></tr></tbody></table>
+<ol><li>Buka tautan di Chrome atau Edge versi baru.</li><li>Pastikan hanya <strong>satu akun Google</strong> yang login di browser itu. Cara lain: buka di jendela <strong>Private / Incognito</strong>.</li><li>Aplikasi Admin tidak meminta login. Perlakukan tautannya seperti <strong>kunci ruangan</strong>.</li><li>Untuk pratinjau dokumen, izinkan cookie Google. Bila muncul tulisan &quot;Izinkan Google Drive mengakses cookie yang diperlukan&quot;, tekan <strong>Izinkan cookie</strong>.</li></ol>
+<p>Menu Admin: <strong>Dashboard</strong>, <strong>Buku Tamu</strong>, <strong>Jadwal Rapat</strong>, <strong>Lainnya</strong>. Di ponsel, menu ada di bagian bawah layar. Setelah halaman dimuat ulang, tab terakhir tetap terbuka.</p>
+<figure><img src="img/dashboard.jpg" alt="Dashboard (data fiktif)"><figcaption>Gambar: Dashboard (data fiktif)</figcaption></figure>
+<p>Dashboard menampilkan <strong>Tamu Hari Ini</strong>, <strong>Tipe Kedatangan</strong>, <strong>Rapat Hari Ini</strong>, <strong>Kendali SPPD</strong> dan <strong>Kunjungan Tamu Terbaru</strong>. Data tamu baru tampil setelah halaman <strong>dimuat ulang</strong>.</p>
+<h2>3. Mencatat Tamu Dalam Daerah (TDD)</h2>
+<h3>3.1 Dari sisi tamu</h3>
+<ol><li>Pindai <strong>QR Formulir Tamu</strong> di meja depan, atau gunakan komputer front office.</li><li>Isi <strong>Nama Ketua Rombongan</strong>, <strong>Total Orang</strong>, <strong>Daftar Anggota Rombongan</strong> (satu nama per baris).</li><li>Isi <strong>WhatsApp Narahubung</strong>. Isi instansi dan alamat bila ada.</li><li>Centang <strong>Bidang Tujuan</strong>. Nama PIC tampil di bawah nama bidang.</li><li>Isi <strong>Agenda</strong>, lalu tekan <strong>Kirim Pendaftaran Kunjungan</strong>.</li><li>Tunggu tulisan <strong>Pendaftaran Berhasil!</strong>. Waktu kedatangan tercatat otomatis.</li></ol>
+<figure><img src="img/tdd-form.jpg" alt="Formulir TDD (data fiktif)"><figcaption>Gambar: Formulir TDD (data fiktif)</figcaption></figure>
+<h3>3.2 Dari sisi petugas</h3>
+<ol><li>Bila membantu tamu mengisi, buka <strong>Buku Tamu</strong>, tekan <strong>Form Tamu Dalam Daerah</strong>.</li><li>Muat ulang halaman, lalu cari kunjungan di Buku Tamu. Statusnya <strong>Non-SPPD</strong>.</li><li>Tekan <strong>EDIT</strong> untuk melihat data.</li><li>Tambah foto dengan <strong>Unggah Foto</strong> atau <strong>Ambil Gambar</strong> (tombol kamera muncul di ponsel dan tablet). Batas: 1–5 foto per unggahan, 5 MB per foto, 10 MB per unggahan, 10 foto per kunjungan.</li><li>Foto yang salah: tekan tanda <strong>×</strong>. Filenya dipindahkan ke Trash Google Drive.</li></ol>
+<h2>4. Mencatat Tamu Luar Daerah (TLD)</h2>
+<h3>4.1 Dari sisi tamu</h3>
+<ol><li>Buka <mark>[tautan formulir TLD]</mark> atau pindai QR Tamu Luar Daerah.</li><li>Isi <strong>Nama Instansi Asal</strong>, <strong>Alamat Instansi</strong>, <strong>Nama Ketua Rombongan</strong>, <strong>Jumlah Orang</strong> dan <strong>Daftar Anggota Rombongan</strong>.</li><li>Isi <strong>WhatsApp Narahubung</strong> (contoh format: 08…, 628… atau +628…).</li><li>Isi <strong>Agenda</strong>, <strong>Tanggal Kunjungan</strong> dan <strong>Jam Kunjungan</strong>.</li><li>Unggah <strong>Surat Permohonan Kunjungan</strong> dan <strong>Surat Tugas Rombongan</strong>. Keduanya wajib. Tiap kolom boleh sampai <strong>5 file</strong>, tiap file maksimal <strong>5 MB</strong>, PDF atau foto.</li><li>Tekan <strong>Kirim Pendaftaran Kunjungan</strong>. Catat <strong>Kode Kunjungan</strong> (TLD-…).</li></ol>
+<figure><img src="img/tld-form.jpg" alt="Formulir TLD (data fiktif)"><figcaption>Gambar: Formulir TLD (data fiktif)</figcaption></figure>
+<h3>4.2 Dari sisi petugas</h3>
+<ol><li>Buka <strong>Buku Tamu</strong>. Permohonan baru berstatus <strong>Menunggu Konfirmasi</strong>.</li><li>Cari dengan kotak kata kunci (beberapa kata dipisah koma) atau filter tanggal.</li><li>Tekan <strong>EDIT</strong> untuk membuka <strong>Pengelolaan Kunjungan</strong>.</li></ol>
+<figure><img src="img/buku-tamu.jpg" alt="Buku Tamu (data fiktif)"><figcaption>Gambar: Buku Tamu (data fiktif)</figcaption></figure>
+<h2>5. Alur kunjungan TLD sampai selesai</h2>
+<table><thead><tr><th scope="col">Tahap (tab)</th><th scope="col">Yang dilakukan</th><th scope="col">Status setelahnya</th></tr></thead><tbody><tr><td>KONFIRMASI</td><td>Periksa data dan surat, pilih bidang</td><td>Menunggu Konfirmasi</td></tr><tr><td>DISPOSISI</td><td>Unggah lembar disposisi</td><td>Sudah Disposisi</td></tr><tr><td>NOTIFIKASI</td><td>Notifikasi PIC, pesan ruangan</td><td>Menunggu Kedatangan</td></tr><tr><td>KEDATANGAN</td><td>Cek kehadiran, validasi</td><td>Kelola SPPD</td></tr><tr><td>SPPD</td><td>Foto kegiatan dan catatan</td><td>Selesai</td></tr><tr><td>SELESAI</td><td>Lihat dan unduh arsip</td><td>Selesai</td></tr></tbody></table>
+<p>Tab berikutnya terbuka setelah tahap sebelumnya selesai.</p>
+<h3>5.1 KONFIRMASI</h3>
+<ol><li>Periksa data rombongan dan kedua surat.</li><li>Tekan <strong>Pilih Bidang Tujuan</strong>, centang satu atau lebih bidang, tekan <strong>Simpan Bidang Tujuan</strong>.</li><li>Bila tanggal atau jam berubah, tekan <strong>Ganti Jadwal</strong>, lalu <strong>Simpan Perubahan Jadwal</strong>.</li><li>Tombol <strong>Kirim Notifikasi Narahubung</strong> mengabari narahubung tamu (lihat 5.3 tentang WhatsApp).</li><li>Tekan <strong>KONFIRMASI</strong>. Tombol berubah menjadi <strong>Dikonfirmasi</strong>. Status masih <strong>Menunggu Konfirmasi</strong> sampai disposisi disimpan.</li></ol>
+<figure><img src="img/visit-konfirmasi-crop.jpg" alt="Tab KONFIRMASI (data fiktif)"><figcaption>Gambar: Tab KONFIRMASI (data fiktif)</figcaption></figure>
+<h3>5.2 DISPOSISI</h3>
+<ol><li>Proses disposisi di luar aplikasi seperti biasa.</li><li>Pindai atau foto lembar disposisi (maksimal 5 MB).</li><li>Pilih file, lalu tekan <strong>SUDAH DISPOSISI</strong>. Status menjadi <strong>Sudah Disposisi</strong>.</li></ol>
+<h3>5.3 NOTIFIKASI dan ruangan</h3>
+<ol><li>Tekan <strong>Kirim Notifikasi</strong>.</li><li>Saat serah terima, <strong>WhatsApp nonaktif</strong>. Tombol menjadi <strong>Notifikasi dilewati (Fonnte nonaktif)</strong>. Tidak ada pesan terkirim. <strong>Hubungi PIC dan narahubung tamu secara manual.</strong></li><li>Pilih <strong>Ruangan</strong>, <strong>Tanggal Kegiatan</strong>, <strong>Jam Mulai</strong> dan <strong>Jam Selesai</strong>.</li><li>Tekan <strong>Simpan Jadwal Kunjungan</strong>. Status menjadi <strong>Menunggu Kedatangan</strong>. Agenda muncul di <strong>Jadwal Rapat</strong>.</li></ol>
+<h3>5.4 KEDATANGAN</h3>
+<ol><li>Saat rombongan tiba, buka <strong>Jadwal Rapat</strong>, tekan <strong>Presensi QR</strong> pada agenda kunjungan.</li><li>Anggota rombongan memindai QR, memilih <strong>Tamu Luar Daerah</strong>, lalu memilih namanya.</li><li>Bila tidak bisa memindai, tekan <strong>Presensi</strong> pada agenda, lalu <strong>Presensi Manual</strong>, pilih nama yang hadir dan tekan <strong>Simpan Presensi</strong>.</li><li>Buka tab <strong>KEDATANGAN</strong>, tekan <strong>Muat Ulang Presensi</strong>, periksa status <strong>Hadir / Belum hadir</strong>.</li><li>Setelah <strong>jam selesai</strong> kunjungan lewat, tekan <strong>VALIDASI</strong>. Status menjadi <strong>Kelola SPPD</strong>. Daftar hadir tidak bisa diubah lagi.</li></ol>
+<figure><img src="img/visit-kedatangan-crop.jpg" alt="Tab KEDATANGAN (data fiktif)"><figcaption>Gambar: Tab KEDATANGAN (data fiktif)</figcaption></figure>
+<h3>5.5 SPPD dan SELESAI</h3>
+<ol><li>Di tab <strong>SPPD</strong>, pilih <strong>Foto Kegiatan</strong> (maksimal 5 MB), tekan <strong>Simpan Dokumen Bukti</strong>.</li><li>Tulis <strong>Catatan</strong> (wajib, maksimal 300 karakter).</li><li>Tekan <strong>Siap untuk ditandatangani &amp; Selesai</strong>. Daftar hadir PDF dibuat otomatis. Status <strong>Selesai</strong> dan data hanya bisa dibaca.</li><li>Tanda tangan dilakukan pada dokumen cetak, di luar aplikasi.</li><li>Di tab <strong>SELESAI</strong>, gunakan <strong>View</strong>, <strong>Download</strong>, atau <strong>Unduh Arsip Kunjungan</strong> (semua dokumen dalam satu PDF).</li></ol>
+<figure><img src="img/visit-selesai-crop.jpg" alt="Tab SELESAI (data fiktif)"><figcaption>Gambar: Tab SELESAI (data fiktif)</figcaption></figure>
+<h3>5.6 Membatalkan dan memulihkan</h3>
+<ol><li>Di jendela kunjungan, tekan <strong>Batalkan Kunjungan</strong> dan setujui. Jadwal ruangan dibebaskan. Status <strong>Dibatalkan</strong>.</li><li>TLD hanya bisa dibatalkan sebelum tamu tiba dan sebelum ada presensi. TDD tidak bisa dibatalkan bila sudah ada foto atau presensi.</li><li>Untuk mengembalikan, buka kunjungan itu dan tekan <strong>Pulihkan</strong>.</li></ol>
+<h2>6. PIC dan disposisi</h2>
+<ul><li><strong>PIC</strong> (penerima tamu) mengikuti <strong>Bidang Tujuan</strong>. Pilih bidangnya; nama PIC terisi sendiri.</li><li>Daftar PIC diatur di sheet <strong>Master_PIC</strong> (bagian 10).</li><li>Disposisi pimpinan tetap dibuat di luar aplikasi. Aplikasi menyimpan salinannya.</li></ul>
+<h2>7. Kendali SPPD</h2>
+<ul><li>Kartu <strong>Kendali SPPD</strong> di Dashboard menunjukkan jumlah yang masih terkunci dan yang <strong>Sah &amp; Terverifikasi</strong>.</li><li>Bukti dilengkapi lewat jendela kunjungan, tab <strong>SPPD</strong> (bagian 5.5). Aplikasi tidak membuat tanda tangan digital.</li></ul>
+<h2>8. Rapat</h2>
+<h3>8.1 Membuat rapat</h3>
+<ol><li>Buka <strong>Jadwal Rapat</strong>. <strong>Kalender Agenda</strong> membantu melihat tanggal yang sudah terisi.</li><li>Tekan <strong>Jadwalkan Rapat</strong>.</li><li>Isi judul, ruangan, tanggal, jam mulai dan selesai, <strong>Bidang Penyelenggara</strong>, <strong>Pimpinan Rapat</strong> dan agenda.</li><li>Simpan. Bila ruangan sudah dipakai pada jam itu, muncul &quot;Ruangan sudah digunakan pada jadwal tersebut.&quot;</li></ol>
+<figure><img src="img/jadwal-rapat.jpg" alt="Jadwal Rapat (data fiktif)"><figcaption>Gambar: Jadwal Rapat (data fiktif)</figcaption></figure>
+<p>Status rapat: <strong>Terjadwal</strong>, <strong>Berlangsung</strong>, <strong>Menunggu Foto</strong>, <strong>Menunggu E-notula</strong>, <strong>Selesai</strong>, <strong>Ditunda</strong>, <strong>Terkunci</strong>.</p>
+<h3>8.2 Mengubah, menunda, mengunci, membatalkan</h3>
+<p>Tekan <strong>Edit Rapat</strong>, lalu:</p>
+<table><thead><tr><th scope="col">Keperluan</th><th scope="col">Tombol</th><th scope="col">Akibat</th></tr></thead><tbody><tr><td>Ubah data</td><td>ubah isian, <strong>Simpan Perubahan</strong></td><td>Data diperbarui</td></tr><tr><td>Tunda</td><td><strong>Tunda Rapat</strong></td><td>Status <strong>Ditunda</strong>, ruangan dilepas, presensi tertutup</td></tr><tr><td>Jadwal baru</td><td><strong>Jadwalkan Ulang</strong>, <strong>Simpan Jadwal Baru</strong></td><td>Kembali <strong>Terjadwal</strong>, riwayat jadwal disimpan</td></tr><tr><td>Kunci</td><td><strong>Konfirmasi – Kunci</strong></td><td>Data, foto dan E-notula hanya bisa dibaca. Tidak bisa dibuka lagi</td></tr><tr><td>Batalkan</td><td><strong>Batalkan Rapat</strong></td><td>Hilang dari jadwal aktif, ruangan dilepas</td></tr></tbody></table>
+<h3>8.3 Presensi QR</h3>
+<ol><li>Pada hari rapat, tekan <strong>Presensi QR</strong>. Tampilkan di layar.</li><li>Peserta memindai dengan kamera ponsel.</li><li>Peserta memilih kategori: <strong>Internal Diskum</strong> (pilih bidang dan nama; NIP dan jabatan tampil otomatis), <strong>Internal Pemko Batam</strong> (pilih OPD), atau <strong>Tamu Luar Daerah</strong>.</li><li>Peserta menekan <strong>Simpan Kehadiran Presensi Digital</strong>.</li><li>Lihat daftar dengan tombol <strong>Presensi</strong> pada agenda.</li><li>Petugas dapat mencatat susulan lewat <strong>Isi presensi</strong> (jam kehadiran diisi sendiri).</li></ol>
+<p>Presensi dibuka mulai pukul <strong>00.00 WIB</strong> pada tanggal rapat, sampai rapat selesai atau dikunci. Satu nama hanya tercatat sekali.</p>
+<figure class="phone"><img src="img/m-presensi.jpg" alt="Presensi dari ponsel (data fiktif)"><figcaption>Gambar: Presensi dari ponsel (data fiktif)</figcaption></figure>
+<h3>8.4 Foto rapat</h3>
+<ol><li>Tekan <strong>Edit Rapat</strong>.</li><li>Pada <strong>Foto Rapat Internal</strong>, tekan <strong>Unggah Foto</strong> atau <strong>Ambil Gambar</strong>.</li><li>Batas: 1–5 foto per unggahan, 5 MB per foto, 10 MB per unggahan, 10 foto per rapat.</li><li>Foto yang salah: tekan <strong>×</strong>. Filenya masuk Trash Drive.</li></ol>
+<h3>8.5 E-Notula</h3>
+<ol><li>Unggah minimal <strong>satu foto</strong> rapat internal.</li><li>Di <strong>Edit Rapat</strong>, tekan <strong>Buat E-Notula</strong>.</li><li>Lengkapi formulir <strong>Susun E-Notula Resmi</strong>. Data rapat dan peserta terisi dari presensi.</li><li>Periksa dengan <strong>Unduh Pratinjau PDF</strong>.</li><li>Tekan <strong>Simpan E-Notula PDF</strong> (A4). Rapat menjadi <strong>Selesai</strong>.</li><li>Bila notula sudah jadi di luar aplikasi, gunakan <strong>Unggah E-notula</strong>.</li></ol>
+<figure><img src="img/e-notula-crop.jpg" alt="Susun E-Notula (data fiktif)"><figcaption>Gambar: Susun E-Notula (data fiktif)</figcaption></figure>
+<h2>9. Laporan bulanan</h2>
+<ol><li>Buka <strong>Lainnya</strong>.</li><li><strong>Laporan Tamu Bulanan</strong>: pilih bulan, pilih <strong>Semua</strong>, <strong>TLD</strong> atau <strong>TDD</strong>.</li><li><strong>Laporan Rapat Internal</strong>: pilih bulan, bidang dan ruangan.</li><li>Tekan <strong>PDF</strong> atau <strong>Gambar (PNG)</strong>. Laporan panjang menjadi beberapa halaman atau gambar.</li></ol>
+<p>Di tab yang sama ada <strong>QR Formulir Tamu</strong>: <strong>Lihat QR</strong>, <strong>Buka Form</strong>, dan <strong>Cetak QR</strong> untuk meja depan.</p>
+<figure><img src="img/lainnya.jpg" alt="Lainnya (data fiktif)"><figcaption>Gambar: Lainnya (data fiktif)</figcaption></figure>
+<h2>10. Mengelola data master</h2>
+<p>Hanya untuk <strong>pengelola aplikasi</strong>. Buka spreadsheet database di Google Drive. Jangan mengubah judul kolom. Tunggu sekitar <strong>2 menit</strong>, lalu muat ulang aplikasi.</p>
+<table><thead><tr><th scope="col">Sheet</th><th scope="col">Isi</th><th scope="col">Cara mengubah</th></tr></thead><tbody><tr><td><strong>Master_PIC</strong></td><td>ID, Bidang, PIC, No_HP, Aktif</td><td>Ganti nama atau nomor. Centang <strong>Aktif</strong> hanya pada satu PIC per bidang. Untuk mengganti orang, ubah baris yang ada atau nonaktifkan yang lama</td></tr><tr><td><strong>Master_Pegawai</strong></td><td>NIP, Nama Pegawai, Jabatan, Bidang, Pangkat / Golongan</td><td>Tambah atau ubah baris. Pegawai yang pindah: <strong>hapus barisnya</strong> (kolom Status_Aktif belum berpengaruh)</td></tr><tr><td><strong>Master_Pegawai</strong>, kolom <strong>Urutan_Pimpinan</strong> dan <strong>Unit_Pimpinan</strong></td><td>Daftar pimpinan rapat</td><td>Isi angka urutan (1, 2, 3 …) dan nama unitnya. Kosongkan bila bukan pimpinan</td></tr><tr><td><strong>Master_OPD</strong></td><td>Daftar OPD</td><td><strong>Perubahan di sheet tidak tampil di aplikasi.</strong> Daftar OPD tetap di dalam aplikasi; hubungi pengembang</td></tr><tr><td><strong>Master_Ruangan</strong></td><td>Ruangan rapat</td><td>Aplikasi memakai <strong>4 ruangan tetap</strong>. Ruangan baru, ganti nama atau kapasitas: hubungi pengembang</td></tr></tbody></table>
+<h2>11. Backup manual</h2>
+<p>Tidak ada backup otomatis. Lakukan <strong>setiap minggu</strong>.</p>
+<ol><li>Buka spreadsheet database.</li><li>Pilih <strong>File &gt; Download &gt; Microsoft Excel (.xlsx)</strong>.</li><li>Beri nama dengan tanggal, simpan di tempat yang aman dan tertutup.</li><li>File dan foto di Drive <strong>tidak ikut</strong> di file .xlsx. Unduh folder Drive aplikasi secara berkala.</li></ol>
+<h2>12. Kalau ada masalah</h2>
+<table><thead><tr><th scope="col">Gejala</th><th scope="col">Penyebab</th><th scope="col">Cara mengatasi</th></tr></thead><tbody><tr><td>&quot;Maaf, saat ini tidak dapat membuka file&quot;</td><td>Beberapa akun Google login di satu browser</td><td>Buka di jendela Private, atau sisakan satu akun</td></tr><tr><td>Pratinjau dokumen meminta izin cookie</td><td>Browser memblokir cookie pihak ketiga</td><td>Tekan <strong>Izinkan cookie</strong>, atau <strong>Buka / unduh dokumen</strong></td></tr><tr><td>Tamu baru belum terlihat</td><td>Layar tidak memuat ulang sendiri</td><td>Muat ulang halaman</td></tr><tr><td>&quot;Data sudah berubah. Muat ulang sebelum menyimpan.&quot;</td><td>Petugas lain sudah menyimpan</td><td>Muat ulang, periksa, simpan lagi</td></tr><tr><td>&quot;Ukuran setiap dokumen maksimal 5 MB.&quot;</td><td>File terlalu besar</td><td>Kecilkan atau pindai ulang</td></tr><tr><td>Tombol <strong>VALIDASI</strong> ditolak</td><td>Jam kunjungan belum selesai, atau belum ada presensi</td><td>Tunggu jam selesai; catat presensi</td></tr><tr><td>Tidak bisa membuat E-notula</td><td>Belum ada foto rapat, atau rapat ditunda atau dikunci</td><td>Unggah foto; jadwalkan ulang</td></tr><tr><td>&quot;Agenda rapat sedang ditunda.&quot;</td><td>Rapat berstatus Ditunda</td><td><strong>Jadwalkan Ulang</strong></td></tr><tr><td>&quot;Presensi dibuka mulai …&quot;</td><td>Belum tanggal rapat</td><td>Presensi pada hari rapat</td></tr><tr><td>&quot;Presensi atas nama … sudah tercatat&quot;</td><td>Sudah presensi</td><td>Tidak perlu diulang</td></tr><tr><td>QR tidak muncul</td><td>Internet putus atau layanan gambar QR tidak bisa diakses</td><td>Periksa koneksi, buka ulang</td></tr><tr><td>WhatsApp tidak terkirim</td><td>WhatsApp nonaktif</td><td>Hubungi lewat telepon atau pesan manual</td></tr><tr><td>File lama tidak bisa dibuka</td><td>File lama masih milik akun lama</td><td>Minta pengelola memindahkan kepemilikan file</td></tr><tr><td>Dokumen kosong</td><td>Unggahan gagal</td><td>Periksa ukuran file, unggah ulang</td></tr><tr><td>Aplikasi terasa lambat</td><td>Batas layanan akun Google gratis</td><td>Tunggu sebentar, coba lagi</td></tr></tbody></table>
+<h2>13. Menjaga tautan dan data pribadi</h2>
+<ol><li><strong>Siapa pun yang memegang tautan Admin bisa melihat dan mengubah data</strong>: nama, NIP, nomor telepon, surat dan SPPD.</li><li>Aplikasi <strong>tidak mencatat siapa</strong> yang mengubah data.</li><li>Bagikan tautan Admin hanya kepada petugas, secara pribadi. Jangan di grup besar, situs, atau poster.</li><li><strong>Surat TLD bisa dibuka siapa pun yang punya tautan filenya.</strong> Jangan meneruskan tautan surat.</li><li>Halaman presensi publik menampilkan <strong>nama, NIP dan jabatan</strong> pegawai bagi siapa pun yang membuka tautan QR.</li><li>Pengaturan <strong>EVIDENCE_PUBLIC_LINKS</strong> (bawaan: mati). Bila dinyalakan, disposisi, foto kegiatan dan daftar hadir <strong>yang baru</strong> bisa dilihat siapa pun yang punya tautan. Mematikannya tidak menarik berbagi file yang sudah dibagikan.</li><li>Gambar QR dibuat oleh layanan luar (api.qrserver.com), yang menerima alamat formulir atau presensi.</li><li>Satu akun Google memiliki semua data. Aktifkan <strong>2-Step Verification</strong> dan jaga data pemulihan akun.</li><li>Simpan file backup dan unduhan di tempat tertutup.</li></ol>
+<h3>Bila tautan Admin bocor (pengelola)</h3>
+<ol><li>Di proyek Apps Script Admin, pilih <strong>Deploy &gt; New deployment</strong> (menghasilkan tautan baru). Samakan pengaturan akses dengan yang lama.</li><li>Bagikan tautan baru kepada petugas.</li><li>Di <strong>Deploy &gt; Manage deployments</strong>, arsipkan tautan lama.</li><li>Ganti tautan di tempat petugas menyimpannya.</li></ol>
+<h2>14. Siapa dihubungi</h2>
+<table><thead><tr><th scope="col">Keperluan</th><th scope="col">Hubungi</th></tr></thead><tbody><tr><td>Pemakaian sehari-hari, data master, backup</td><td><mark>[nama pengelola aplikasi]</mark> · <mark>[kontak]</mark></td></tr><tr><td>Gangguan aplikasi, perubahan fitur</td><td><mark>[nama pengembang]</mark> · <mark>[kontak]</mark></td></tr><tr><td>Akun Google pemilik data</td><td><mark>[nama penanggung jawab akun]</mark> · <mark>[kontak]</mark></td></tr></tbody></table>
+</main>
+</body>
+</html>
